@@ -482,6 +482,10 @@ html.has-cursor button {
   transition: transform 0.35s var(--ease);
 }
 
+.brand__mark::before {
+  content: "M";
+}
+
 .brand:hover .brand__mark {
   transform: rotate(0deg) scale(1.08);
 }

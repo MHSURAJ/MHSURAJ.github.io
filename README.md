@@ -98,7 +98,7 @@ Then open <http://localhost:8080>.
 
 ## Deploy with GitHub Pages
 
-This folder already has a git repository with a `main` branch and two commits.
+This folder already has a git repository with a `main` branch and the site committed.
 You only need to add your GitHub remote and push.
 
 ### Option A — user site (`mhsuraj.github.io`) — recommended
