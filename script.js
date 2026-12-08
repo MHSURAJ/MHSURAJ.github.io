@@ -10,9 +10,7 @@
      Site config — change these two values and you're done.
      --------------------------------------------------------- */
   const CONFIG = {
-    // TODO: replace with your real Fiverr profile, e.g.
-    // "https://www.fiverr.com/mhsuraj"
-    fiverr: "https://www.fiverr.com/",
+    fiverr: "https://www.fiverr.com/suraj_biswas001",
     email: "surushannu@gmail.com",
   };
 

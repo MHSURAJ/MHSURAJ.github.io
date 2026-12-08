@@ -5,6 +5,12 @@ Hand-written HTML, CSS, and JavaScript. No frameworks, no build step, no depende
 
 **Live projects:** [redline.hindcraft.online](https://redline.hindcraft.online) · [detainme.hindcraft.online](https://detainme.hindcraft.online)
 
+**Current setup**
+
+- Fiverr: <https://www.fiverr.com/suraj_biswas001>
+- Email: <surushannu@gmail.com>
+- Deployment URL assumed in the meta tags: <https://mhsuraj.github.io/>
+
 ---
 
 ## What's inside
@@ -38,12 +44,12 @@ mhsuraj-portfolio/
 
 ### 1. Fiverr + email
 
-Open `script.js` and edit the `CONFIG` object at the top:
+These are already wired up. If either changes, edit the `CONFIG` object at the top of `script.js`:
 
 ```js
 const CONFIG = {
-  fiverr: "https://www.fiverr.com/YOUR_USERNAME",
-  email: "you@example.com",
+  fiverr: "https://www.fiverr.com/suraj_biswas001",
+  email: "surushannu@gmail.com",
 };
 ```
 
@@ -52,15 +58,14 @@ the contact copy, and the "Copy email" button.
 
 ### 2. Canonical / social URLs
 
-In `index.html`, replace the placeholder deployment URL in:
+In `index.html`, the deployment URL is currently set to `https://mhsuraj.github.io/` in:
 
-- `<link rel="canonical" href="https://mhsuraj.github.io/" />`
-- `<meta property="og:url" content="https://mhsuraj.github.io/" />`
+- `<link rel="canonical" ...>`
+- `<meta property="og:url" ...>`
+- `og:image` / `twitter:image` (`https://mhsuraj.github.io/assets/og-image.jpg`)
 - The `"url"` field in the JSON-LD block
-- `og:image` / `twitter:image` (use the full absolute URL of `assets/og-image.jpg`)
 
-If you deploy to `https://<username>.github.io/<repo>/`, use that URL with a trailing slash.
-Social cards need an absolute image URL to render reliably.
+If you deploy to `https://mhsuraj.github.io/<repo>/` instead, update all of those to that URL with a trailing slash.
 
 ### 3. Optional content
 
@@ -93,31 +98,39 @@ Then open <http://localhost:8080>.
 
 ## Deploy with GitHub Pages
 
-### Option A — project site (`username.github.io/portfolio`)
+This folder already has a git repository with a `main` branch and two commits.
+You only need to add your GitHub remote and push.
 
-1. Create a new repository on GitHub, e.g. `portfolio`.
+### Option A — user site (`mhsuraj.github.io`) — recommended
+
+The meta tags are already set up for this URL.
+
+1. Create a repository named exactly `MHSURAJ.github.io` on GitHub.
 2. In this folder:
 
    ```bash
-   git init
-   git add .
-   git commit -m "Initial portfolio"
-   git branch -M main
-   git remote add origin https://github.com/<username>/portfolio.git
+   git remote add origin https://github.com/MHSURAJ/MHSURAJ.github.io.git
    git push -u origin main
    ```
 
 3. On GitHub: **Settings → Pages → Build and deployment**
    - Source: **Deploy from a branch**
    - Branch: **main**, folder: **/ (root)**
-4. Wait for the Pages build, then visit `https://<username>.github.io/portfolio/`.
+4. Wait for the Pages build, then visit `https://mhsuraj.github.io/`.
 
-### Option B — user site (`username.github.io`)
+### Option B — project site (`mhsuraj.github.io/portfolio`)
 
-1. Name the repository exactly `<username>.github.io`.
-2. Push the same files to `main`.
-3. GitHub Pages serves it at `https://<username>.github.io/` with no extra path.
-4. Update the canonical and Open Graph URLs in `index.html` to match.
+1. Create a repository, e.g. `portfolio`.
+2. Push this folder to it:
+
+   ```bash
+   git remote add origin https://github.com/MHSURAJ/portfolio.git
+   git push -u origin main
+   ```
+
+3. Enable Pages as above.
+4. The site will live at `https://mhsuraj.github.io/portfolio/`. Update the canonical,
+   `og:url`, `og:image` / `twitter:image`, and JSON-LD `"url"` in `index.html` to that path.
 
 ### Using the GitHub website only (no terminal)
 
