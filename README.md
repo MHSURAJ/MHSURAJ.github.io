@@ -26,6 +26,7 @@ mhsuraj-portfolio/
     ├── favicon.svg
     ├── apple-touch-icon.png
     ├── og-image.jpg
+    ├── portrait.jpg
     ├── work-redline-home.jpg
     ├── work-redline-admin.jpg
     └── work-detainme-home.jpg
@@ -67,6 +68,7 @@ Social cards need an absolute image URL to render reliably.
 - Services: `index.html` → `#services`
 - Process steps: `index.html` → `#process`
 - About text and tech list: `index.html` → `#about`
+- About portrait: replace `assets/portrait.jpg` (keep roughly a 4:4.75 portrait crop)
 - "More in the lab" cards: `index.html` → `.lab`
 
 ---

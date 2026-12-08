@@ -385,6 +385,23 @@
       return;
     }
 
+    // On software renderers (headless Chrome, VMs, machines with GPU
+    // acceleration off) this fragment shader is extremely expensive.
+    // Fall back to the CSS ember gradients instead of burning a CPU core.
+    let rendererName = "";
+    try {
+      const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+      if (debugInfo) rendererName = String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) || "");
+    } catch {
+      rendererName = "";
+    }
+    const softwareRenderer = /swiftshader|llvmpipe|softpipe|software|basic render|mesa offscreen/i.test(rendererName);
+
+    if (softwareRenderer) {
+      canvas.style.display = "none";
+      return;
+    }
+
     const vertexSource = `
       attribute vec2 a_position;
       void main() {
@@ -529,6 +546,13 @@
     let mouseY = 0.5;
     let targetX = 0.6;
     let targetY = 0.5;
+    const staticMode = reduceMotion;
+
+    function drawStill() {
+      gl.uniform1f(timeLocation, 6);
+      gl.uniform2f(mouseLocation, mouseX, mouseY);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
@@ -583,14 +607,16 @@
     resize();
     gl.uniform2f(mouseLocation, mouseX, mouseY);
 
-    if (reduceMotion) {
-      gl.uniform1f(timeLocation, 6);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (staticMode) {
+      drawStill();
     } else {
       start();
     }
 
-    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("resize", () => {
+      resize();
+      if (staticMode) drawStill();
+    }, { passive: true });
 
     window.addEventListener(
       "pointermove",
@@ -608,7 +634,7 @@
         (entries) => {
           entries.forEach((entry) => {
             isVisible = entry.isIntersecting;
-            if (isVisible && !reduceMotion) start();
+            if (isVisible && !staticMode) start();
           });
         },
         { threshold: 0 },
@@ -618,7 +644,7 @@
 
     document.addEventListener("visibilitychange", () => {
       isPageVisible = !document.hidden;
-      if (isPageVisible && !reduceMotion) start();
+      if (isPageVisible && !staticMode) start();
     });
 
     canvas.addEventListener("webglcontextlost", (event) => {
