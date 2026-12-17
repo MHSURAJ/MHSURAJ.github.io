@@ -3,7 +3,7 @@
 A dark, cinematic one-page portfolio for **MHSURAJ** — full-stack developer and UI designer.
 Hand-written HTML, CSS, and JavaScript. No frameworks, no build step, no dependencies.
 
-**Live projects:** [redline.hindcraft.online](https://redline.hindcraft.online) · [detainme.hindcraft.online](https://detainme.hindcraft.online)
+**Live projects:** [redline.hindcraft.online](https://redline.hindcraft.online) · [detainme.hindcraft.online](https://detainme.hindcraft.online) · [The Shadow of Labyrinth (Android + Windows)](https://github.com/MHSURAJ/MHSURAJ.github.io/releases/tag/shadow-of-labyrinth-v2.0.0)
 
 **Current setup**
 
@@ -17,6 +17,8 @@ Hand-written HTML, CSS, and JavaScript. No frameworks, no build step, no depende
 
 - Custom WebGL "liquid ember" hero shader
 - Custom cursor, magnetic buttons, 3D tilt project cards
+- Screenshot gallery with a keyboard-accessible lightbox (`<dialog>`)
+- "Download Now" dropdown that serves the Android APK and Windows ZIP builds
 - Scroll reveals, marquees, scroll progress bar
 - Fully responsive layout with a mobile menu
 - Accessible markup: skip link, focus states, reduced-motion support
@@ -35,7 +37,14 @@ mhsuraj-portfolio/
     ├── portrait.jpg
     ├── work-redline-home.jpg
     ├── work-redline-admin.jpg
-    └── work-detainme-home.jpg
+    ├── work-detainme-home.jpg
+    ├── shadow-maze.jpg
+    ├── shadow-lamp.jpg
+    ├── shadow-key.jpg
+    ├── shadow-hunter.jpg
+    ├── shadow-scare.jpg
+    ├── shadow-escaped.jpg
+    └── shadow-icon.png
 ```
 
 ---
@@ -75,6 +84,29 @@ If you deploy to `https://mhsuraj.github.io/<repo>/` instead, update all of thos
 - About text and tech list: `index.html` → `#about`
 - About portrait: replace `assets/portrait.jpg` (keep roughly a 4:4.75 portrait crop)
 - "More in the lab" cards: `index.html` → `.lab`
+- The Shadow of Labyrinth gallery + download links: `index.html` → `#work` → `article.project--shadow`
+
+### 4. The Shadow of Labyrinth downloads
+
+The game builds are **not committed to this repository** (they are too large for GitHub
+Pages). They live as assets on a GitHub Release and the "Download Now" menu links straight
+to them:
+
+- Release: <https://github.com/MHSURAJ/MHSURAJ.github.io/releases/tag/shadow-of-labyrinth-v2.0.0>
+- Android APK: `releases/download/shadow-of-labyrinth-v2.0.0/ShadowOfLabyrinth-v2.0.0-android.apk`
+  (53.6 MB, Android 8.0+ / ARM64)
+- Windows ZIP: `releases/download/shadow-of-labyrinth-v2.0.0/ShadowOfLabyrinth-v2.0.0-windows-x64.zip`
+  (62.5 MB ZIP, Windows 10/11 64-bit, no install; extracts to ~150 MB)
+
+To ship a new version:
+
+1. Create a new release tag (e.g. `shadow-of-labyrinth-v2.1.0`) and upload the APK + Windows ZIP.
+2. Update the two `.download__option` `href`s, the version label / sizes in `.gallery__badge`,
+   `.download__text`, `.download__note`, and the Release notes link in `index.html`.
+3. Optionally refresh the screenshots in `assets/shadow-*.jpg` and update the
+   `data-src` / `data-alt` / `data-caption` attributes on `[data-gallery-thumb]`.
+
+The lightbox has no external dependencies; previous/next arrows and `Esc` work while it is open.
 
 ---
 

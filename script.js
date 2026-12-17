@@ -359,6 +359,144 @@
   }
 
   /* ---------------------------------------------------------
+     Screenshot gallery + lightbox (The Shadow of Labyrinth)
+     --------------------------------------------------------- */
+  const gallery = $("[data-gallery]");
+  const lightbox = $("#lightbox");
+
+  if (gallery && lightbox) {
+    const mainImg = $("[data-gallery-img]", gallery);
+    const mainButton = $("[data-gallery-open]", gallery);
+    const caption = $("[data-gallery-caption]", gallery);
+    const count = $("[data-gallery-count]", gallery);
+    const thumbs = $$("[data-gallery-thumb]", gallery);
+
+    const lbImg = $("[data-lightbox-img]", lightbox);
+    const lbCaption = $("[data-lightbox-caption]", lightbox);
+    const lbCount = $("[data-lightbox-count]", lightbox);
+
+    let activeIndex = 0;
+
+    function selectShot(index) {
+      if (!thumbs.length) return;
+      activeIndex = (index + thumbs.length) % thumbs.length;
+      const thumb = thumbs[activeIndex];
+      const { src, alt, caption: text } = thumb.dataset;
+
+      mainImg.src = src;
+      mainImg.alt = alt;
+      mainButton.setAttribute("aria-label", `Open larger view of screenshot: ${text}`);
+      caption.textContent = text;
+      count.textContent = `${activeIndex + 1} / ${thumbs.length}`;
+
+      thumbs.forEach((item, i) => {
+        const isActive = i === activeIndex;
+        item.classList.toggle("is-active", isActive);
+        item.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    function renderLightbox() {
+      const thumb = thumbs[activeIndex];
+      lbImg.src = thumb.dataset.src;
+      lbImg.alt = thumb.dataset.alt;
+      lbCaption.textContent = thumb.dataset.caption;
+      lbCount.textContent = `${activeIndex + 1} / ${thumbs.length}`;
+    }
+
+    function openLightbox(index) {
+      if (!thumbs.length) return;
+      activeIndex = (index + thumbs.length) % thumbs.length;
+      renderLightbox();
+      html.classList.add("lightbox-open");
+      if (typeof lightbox.showModal === "function") {
+        lightbox.showModal();
+      } else {
+        lightbox.setAttribute("open", "");
+      }
+    }
+
+    function closeLightbox() {
+      if (!lightbox.open) return;
+      if (typeof lightbox.close === "function") {
+        lightbox.close();
+      } else {
+        lightbox.removeAttribute("open");
+        html.classList.remove("lightbox-open");
+      }
+    }
+
+    thumbs.forEach((thumb, index) => {
+      thumb.addEventListener("click", () => selectShot(index));
+    });
+
+    mainButton.addEventListener("click", () => openLightbox(activeIndex));
+
+    $("[data-lightbox-close]", lightbox).addEventListener("click", closeLightbox);
+    $("[data-lightbox-prev]", lightbox).addEventListener("click", () => {
+      activeIndex = (activeIndex - 1 + thumbs.length) % thumbs.length;
+      renderLightbox();
+    });
+    $("[data-lightbox-next]", lightbox).addEventListener("click", () => {
+      activeIndex = (activeIndex + 1) % thumbs.length;
+      renderLightbox();
+    });
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    lightbox.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        activeIndex = (activeIndex - 1 + thumbs.length) % thumbs.length;
+        renderLightbox();
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        activeIndex = (activeIndex + 1) % thumbs.length;
+        renderLightbox();
+      }
+    });
+
+    // Keep the inline preview in sync after browsing inside the lightbox.
+    lightbox.addEventListener("close", () => {
+      html.classList.remove("lightbox-open");
+      selectShot(activeIndex);
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Download menu
+     --------------------------------------------------------- */
+  const download = $("[data-download]");
+
+  if (download) {
+    const details = $("details", download);
+    const summary = $("summary", details);
+
+    function closeDownloadMenu() {
+      if (details.open) details.open = false;
+    }
+
+    document.addEventListener("click", (event) => {
+      if (details.open && !download.contains(event.target)) closeDownloadMenu();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && details.open) {
+        closeDownloadMenu();
+        summary.focus({ preventScroll: true });
+      }
+    });
+
+    $$(".download__option", details).forEach((option) => {
+      option.addEventListener("click", () => {
+        window.setTimeout(closeDownloadMenu, 120);
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------
      Hero shader — liquid ember
      --------------------------------------------------------- */
   function initHeroShader() {
