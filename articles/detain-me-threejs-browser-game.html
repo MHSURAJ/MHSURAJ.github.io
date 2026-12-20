@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070707" />
+  <script>document.documentElement.classList.add("js");</script>
+
+  <title>Rebuilding a Unity stealth mission for the browser with Three.js | MHSURAJ</title>
+  <meta name="description" content="How Detain Me was rebuilt as a browser stealth game in Three.js: night-city rendering, patrol AI with vision, mission flow, touch controls and a coin wallet." />
+  <meta name="author" content="MHSURAJ" />
+  <link rel="canonical" href="https://hindcraft.online/articles/detain-me-threejs-browser-game.html" />
+  <meta name="google-adsense-account" content="ca-pub-7617569175133780" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Rebuilding a Unity stealth mission for the browser with Three.js" />
+  <meta property="og:description" content="Night-city lighting, patrol AI with vision, touch controls and a coin wallet — what it takes to ship a 3D stealth game that runs in a browser tab." />
+  <meta property="og:image" content="https://hindcraft.online/assets/work-detainme-home.jpg" />
+  <meta property="og:url" content="https://hindcraft.online/articles/detain-me-threejs-browser-game.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rebuilding a Unity stealth mission for the browser with Three.js" />
+  <meta name="twitter:description" content="Night-city lighting, patrol AI with vision, touch controls and a coin wallet — what it takes to ship a 3D stealth game that runs in a browser tab." />
+  <meta name="twitter:image" content="https://hindcraft.online/assets/work-detainme-home.jpg" />
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../inner.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../" aria-label="MHSURAJ. — home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">MHSURAJ<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../#work" class="nav__link">Work</a>
+        <a href="../#services" class="nav__link">Services</a>
+        <a href="../articles.html" class="nav__link" aria-current="page">Writing</a>
+        <a href="../about.html" class="nav__link">About</a>
+        <a href="../contact.html" class="nav__link">Contact</a>
+      </nav>
+
+      <a class="btn btn--compact btn--ghost header-cta" href="../contact.html">
+        <span>Let's talk</span>
+        <span class="btn__arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+      <a href="../#work"><span>01</span> Work</a>
+      <a href="../#services"><span>02</span> Services</a>
+      <a href="../articles.html"><span>03</span> Writing</a>
+      <a href="../about.html"><span>04</span> About</a>
+      <a href="../contact.html"><span>05</span> Contact</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <p>Full-stack developer &amp; UI designer</p>
+      <a href="https://www.fiverr.com/suraj_biswas001" data-fiverr target="_blank" rel="noopener">Hire me on Fiverr <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <main id="main" class="page-main">
+    <div class="container">
+      <div class="article-layout">
+        <aside class="article-aside" aria-label="On this page">
+          <p class="article-aside__label">On this page</p>
+          <nav class="toc" aria-label="Table of contents">
+            <a href="#from-unity">What “rebuilding in the browser” means</a>
+            <a href="#city">A night city in one screen</a>
+            <a href="#movement">Character, camera and input</a>
+            <a href="#patrol">Patrol AI: eyes, not omniscience</a>
+            <a href="#objectives">Keys, gate and mission flow</a>
+            <a href="#touch">Touch controls and the landscape rule</a>
+            <a href="#wallet">Coins, sign-in and honesty</a>
+            <a href="#performance">Keeping 3D inside a browser tab</a>
+          </nav>
+        </aside>
+
+        <article class="article">
+          <nav aria-label="Breadcrumb">
+            <ol class="crumbs">
+              <li><a href="../">Home</a></li>
+              <li><a href="../articles.html">Writing</a></li>
+              <li><span aria-current="page">Detain Me</span></li>
+            </ol>
+          </nav>
+
+          <p class="article__meta">
+            <span>Game development</span>
+            <time datetime="2026-10-24">24 October 2026</time>
+            <span>11 min read</span>
+          </p>
+
+          <h1 class="article__title">Rebuilding a Unity stealth mission for the browser with <em>Three.js</em></h1>
+
+          <p class="article__lede">
+            Detain Me started life as a Unity build and now runs at
+            <a href="https://detainme.hindcraft.online" target="_blank" rel="noopener">detainme.hindcraft.online</a>
+            with nothing but a URL: no install, no launcher, no plugin. This is a
+            walkthrough of what the browser port kept, what it had to throw away, and
+            how the pieces — city, patrols, keys, touch controls and the coin wallet —
+            fit together.
+          </p>
+
+          <div class="prose">
+            <h2 id="from-unity">What “rebuilding in the browser” actually means</h2>
+            <p>
+              A naive port copies the scene and hopes for the best. That does not work.
+              Unity gives you a heavy runtime, baked lighting, physics engines and a
+              whole asset pipeline; a browser tab gives you JavaScript, WebGL and a
+              phone that might be three years old. So I kept the <em>game</em> and
+              rebuilt the <em>runtime</em>.
+            </p>
+            <p>What transferred cleanly:</p>
+            <ul>
+              <li><strong>The rules.</strong> Three detention keys hidden in the facility, a locked gate, three detainees to free, patrols that catch you.</li>
+              <li><strong>The map grammar.</strong> A city block grid with streets, a fenced government compound, a main avenue and a curfew-quiet mood at 18:42.</li>
+              <li><strong>The mission UI.</strong> Objective tracker, keys counter, timer, the “apprehended” and “citizens free” end states.</li>
+            </ul>
+            <p>What had to be rebuilt from scratch:</p>
+            <ul>
+              <li>All rendering — now Three.js meshes, fog, lights and shadows sized to a browser budget.</li>
+              <li>Movement and collision — a character controller tuned for keyboard <em>and</em> thumbsticks.</li>
+              <li>Patrol logic — simpler, more readable behaviours with a clear vision cone.</li>
+              <li>Audio and settings — a small Web Audio layer and an in-game panel for sensitivity and controls.</li>
+            </ul>
+
+            <h2 id="city">A night city in one screen</h2>
+            <p>
+              The city is built procedurally from a grid. Blocks, sidewalk strips, roads
+              and lamp posts are placed from a seed, which is also printed on the
+              results screen, so every run can be described and compared. The government
+              facility is placed as a compound inside the grid with its own walls, gate
+              and interior furniture.
+            </p>
+            <p>
+              The look is carried by three cheap tricks rather than expensive ones:
+            </p>
+            <ul>
+              <li><strong>Fog.</strong> A deep blue-black fog hides the edge of the world and does most of the atmosphere work for free.</li>
+              <li><strong>One warm light source at a time.</strong> Street lamps and the facility lights are small emissive accents; the player carries a tight spotlight that is the real hero of the lighting.</li>
+              <li><strong>A cold colour grade.</strong> Asphalt, concrete and steel are slightly desaturated, so the amber window glow and the HUD orange pop.</li>
+            </ul>
+            <p>
+              Geometry is reused aggressively: one box mesh scaled and rotated into
+              buildings, one cylinder for lamp posts, instanced foliage. Fewer unique
+              materials means fewer draw-call state changes, which matters far more on
+              a phone than polygon count.
+            </p>
+
+            <h2 id="movement">Character, camera and input</h2>
+            <p>
+              Movement is third-person and camera-relative: WASD or the left stick gives
+              a direction, the character turns toward it, and Shift sprints while Space
+              jumps. The mouse (or right side of the screen) orbits a follow camera;
+              the wheel zooms it in and out. A single interact key, <code>E</code>, does
+              everything context-sensitive — picking up keys, opening doors, using the
+              gate.
+            </p>
+            <p>
+              Two details made the controls feel right:
+            </p>
+            <ol>
+              <li><strong>Input is sampled, not read.</strong> Keyboard, mouse and touch write into one input state; the game loop reads that state once per frame. Adding touch controls later meant writing a second producer, not touching the gameplay code.</li>
+              <li><strong>The camera never fights the player.</strong> It follows with smoothing, and collision shortens the boom instead of clipping through walls.</li>
+            </ol>
+
+            <h2 id="patrol">Patrol AI: eyes, not omniscience</h2>
+            <p>
+              The patrols follow waypoint routes around the compound and nearby streets.
+              At each moment a patrol is in one of a few states: <em>patrolling</em>,
+              <em>suspicious</em>, <em>chasing</em> or <em>returning</em>. The important
+              rule is that a patrol only knows what it can see and hear.
+            </p>
+            <p>Detection is a small pipeline:</p>
+            <ol>
+              <li><strong>Distance check.</strong> If the player is outside the patrol's sight range, stop here.</li>
+              <li><strong>Cone check.</strong> Is the player inside the forward vision cone? The angle is shown to the player as a faint cone on the ground so the rule feels fair.</li>
+              <li><strong>Line of sight.</strong> A ray from the patrol's eyes to the player checks for walls, fences and props. Cover genuinely hides you.</li>
+              <li><strong>Build-up.</strong> Being seen does not trigger an instant fail. Suspicion rises while the player stays visible, and decays when they break line of sight. Sprinting or staying in the light speeds it up.</li>
+            </ol>
+            <p>
+              When suspicion reaches the threshold the patrol switches to chase, and if
+              it reaches the player the mission ends on the “You are detained” screen
+              with a retry. The seed stays the same on retry, so you can learn the route
+              instead of learning a new city.
+            </p>
+
+            <h2 id="objectives">Keys, gate and mission flow</h2>
+            <p>
+              The mission is a small state machine: <em>briefing → playing → caught or
+              free</em>. Inside <em>playing</em>, three keys are hidden on interactable
+              furniture inside the facility — desks, tables and shelves. The HUD shows
+              “keys 0 / 3”, and the objective panel mirrors it.
+            </p>
+            <ul>
+              <li>Each key is placed at a valid furniture spot inside the compound, not in the open street.</li>
+              <li>Interacting with a key marks it collected and updates both the HUD and the objective list.</li>
+              <li>The detention gate reads the key count. With fewer than three it stays locked and tells you why.</li>
+              <li>Opening the gate releases the three detainees and switches to the results screen: mission time, distance covered, keys found, detainees freed, and the seed.</li>
+            </ul>
+            <p>
+              Ending on a summary card — instead of a popup that says “You win” — gives
+              the run a shape. Time and distance invite replay; the seed makes runs
+              comparable.
+            </p>
+
+            <h2 id="touch">Touch controls and the landscape rule</h2>
+            <p>
+              A browser game that only works with a keyboard is a demo. Detain Me treats
+              touch as a first-class input:
+            </p>
+            <ul>
+              <li><strong>Left half of the screen</strong> is a virtual stick for movement.</li>
+              <li><strong>Right half</strong> drags to look around.</li>
+              <li><strong>Dedicated buttons</strong> handle jump, sprint and use.</li>
+              <li><strong>Fullscreen</strong> is one tap, and a rotate prompt asks for landscape on portrait phones where the HUD would not fit.</li>
+            </ul>
+            <p>
+              The pointer handling uses Pointer Events, so a finger and a mouse go
+              through the same code path. The HUD is laid out with CSS grid and sized in
+              <code>clamp()</code> units so it scales from a small Android phone to a
+              desktop without a second layout.
+            </p>
+
+            <h2 id="wallet">Coins, sign-in and honesty</h2>
+            <p>
+              Detain Me has a small coin economy. Signing in with Google starts a wallet
+              with three free coins; each match costs one coin. Extra coins are sold
+              through a payment receipt code that can be redeemed in the wallet panel.
+              That is deliberately plain: one coin per match, a visible balance, and a
+              redeem field that explains exactly what to paste.
+            </p>
+            <p>
+              I also tried to keep the economy honest in the interface. The panel says
+              what a coin costs and when it is spent before you press play, and the
+              balance is shown in the settings sheet next to the control options. The
+              worst thing a small game can do is make the wallet feel like a trapdoor.
+            </p>
+
+            <h2 id="performance">Keeping 3D inside a browser tab</h2>
+            <p>
+              Performance is a design constraint, not a cleanup task. The choices that
+              matter most in the browser port:
+            </p>
+            <ul>
+              <li><strong>Cap the render resolution.</strong> Render at a pixel ratio that respects the device, and never chase desktop sharpness on a phone.</li>
+              <li><strong>Limit shadow casters.</strong> Only the characters and the nearest light cast shadows; everything else uses baked-in-looking dark materials.</li>
+              <li><strong>Reuse geometry and materials.</strong> Instancing and shared materials keep draw calls low.</li>
+              <li><strong>Pause when hidden.</strong> Stop the loop when the tab is hidden, and show a clear loading screen while the city grid builds.</li>
+              <li><strong>Fail gracefully.</strong> If WebGL is unavailable or the scene fails to start, the player gets a readable error screen instead of a blank canvas.</li>
+            </ul>
+            <p>
+              The result is not a console game squeezed into a browser — it is a browser
+              game that borrows the ideas of one. Play it at
+              <a href="https://detainme.hindcraft.online" target="_blank" rel="noopener">detainme.hindcraft.online</a>,
+              and if you want an interactive piece like this for your own brand or
+              launch, <a href="../contact.html">start a conversation</a>.
+            </p>
+          </div>
+
+          <div class="article-footer">
+            <ul class="tags" aria-label="Topics">
+              <li>Case study</li>
+              <li>Three.js</li>
+              <li>WebGL</li>
+              <li>Game UI</li>
+            </ul>
+            <a class="text-link" href="../articles.html">All writing <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <nav class="article-nav" aria-label="More articles">
+            <a href="./shadow-of-labyrinth-release.html" aria-label="Next article: Shipping The Shadow of Labyrinth without an app store">
+              <span>Next article</span>
+              <strong>Shipping The Shadow of Labyrinth without an app store</strong>
+            </a>
+            <a href="./redline-esports-tournament-platform.html" aria-label="Also read: Building Redline Esports">
+              <span>Also read</span>
+              <strong>Building Redline Esports: a tournament platform that runs on trust</strong>
+            </a>
+          </nav>
+
+          <div class="cta-band">
+            <h2>Want a playable 3D experience for your <em>launch?</em></h2>
+            <p>
+              Browser games, interactive product tours and WebGL scenes — built to load
+              fast on a phone and feel memorable on a desktop.
+            </p>
+            <div class="cta-band__actions">
+              <a class="btn btn--primary" href="../contact.html">
+                <span>Start a project</span>
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn--outline" href="https://detainme.hindcraft.online" target="_blank" rel="noopener">
+                <span>Play Detain Me</span>
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <a class="brand" href="../" aria-label="MHSURAJ. — home">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <span class="brand__name">MHSURAJ<span class="brand__dot">.</span></span>
+          </a>
+          <p>Full-stack developer &amp; UI designer.<br />Building for the web, from India to the world.</p>
+        </div>
+
+        <div class="site-footer__cols">
+          <div class="site-footer__col">
+            <h3>Explore</h3>
+            <a href="../#work">Work</a>
+            <a href="../#services">Services</a>
+            <a href="../articles.html">Writing</a>
+            <a href="../about.html">About</a>
+          </div>
+          <div class="site-footer__col">
+            <h3>Connect</h3>
+            <a href="https://www.fiverr.com/suraj_biswas001" data-fiverr target="_blank" rel="noopener">Fiverr <span aria-hidden="true">↗</span></a>
+            <a href="mailto:surushannu@gmail.com" data-email>Email</a>
+            <a href="../contact.html">Start a project</a>
+          </div>
+          <div class="site-footer__col">
+            <h3>Info</h3>
+            <a href="../privacy.html">Privacy policy</a>
+            <a href="../terms.html">Terms of use</a>
+            <a href="../sitemap.xml">Sitemap</a>
+            <a href="#main">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© <span id="year">2026</span> MHSURAJ. All rights reserved.</p>
+        <p>Built from scratch. No templates.</p>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="consent" id="consent-banner" role="region" aria-label="Cookie consent" hidden>
+    <p class="consent__text">
+      No tracking cookies load until you choose. With your permission, Google and its
+      partners may use cookies to serve and measure ads. Details in the
+      <a href="../privacy.html">privacy policy</a>.
+    </p>
+    <div class="consent__actions">
+      <button class="btn btn--outline btn--compact" type="button" data-consent-choice="denied">Decline</button>
+      <button class="btn btn--primary btn--compact" type="button" data-consent-choice="granted">Accept</button>
+    </div>
+  </aside>
+
+  <noscript>
+    <style>
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+
+  <script src="../page.js" defer></script>
+  <script src="../consent.js" defer></script>
+</body>
+</html>

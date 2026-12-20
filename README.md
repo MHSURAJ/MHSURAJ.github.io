@@ -1,35 +1,79 @@
 # MHSURAJ — Portfolio
 
-A dark, cinematic one-page portfolio for **MHSURAJ** — full-stack developer and UI designer.
+A dark, cinematic portfolio plus writing site for **MHSURAJ** — full-stack developer and UI designer.
 Hand-written HTML, CSS, and JavaScript. No frameworks, no build step, no dependencies.
 
+**Live site:** <https://hindcraft.online/>
 **Live projects:** [redline.hindcraft.online](https://redline.hindcraft.online) · [detainme.hindcraft.online](https://detainme.hindcraft.online) · [The Shadow of Labyrinth (Android + Windows)](https://github.com/MHSURAJ/MHSURAJ.github.io/releases/tag/shadow-of-labyrinth-v2.0.0)
 
 **Current setup**
 
 - Fiverr: <https://www.fiverr.com/suraj_biswas001>
 - Email: <surushannu@gmail.com>
-- Live site: <https://hindcraft.online/> (GitHub Pages custom domain, repo `MHSURAJ/MHSURAJ.github.io`)
-- Deployed metadata: `CNAME` (`hindcraft.online`), `ads.txt` (AdSense `pub-7617569175133780`), `robots.txt`, `sitemap.xml`
+- Live site: <https://hindcraft.online/> (GitHub Pages custom domain `hindcraft.online`, repo `MHSURAJ/MHSURAJ.github.io`, HTTPS enforced)
+- AdSense publisher: `ca-pub-7617569175133780` (`google-adsense-account` meta on every page, `ads.txt` at the root)
+- Deployed metadata: `CNAME`, `ads.txt`, `robots.txt`, `sitemap.xml`, `.nojekyll`
+
+---
+
+## Pages
+
+| URL | File | What it is |
+| --- | --- | --- |
+| `/` | `index.html` | One-page portfolio: hero, work, services, process, about, writing strip, contact |
+| `/articles.html` | `articles.html` | Writing index with all six articles |
+| `/articles/redline-esports-tournament-platform.html` | `articles/…` | Case study — Redline Esports tournament platform (12 Nov 2026) |
+| `/articles/detain-me-threejs-browser-game.html` | `articles/…` | Case study — Detain Me Three.js browser port (24 Oct 2026) |
+| `/articles/shadow-of-labyrinth-release.html` | `articles/…` | Release — The Shadow of Labyrinth v2.0.0 (30 Sep 2026) |
+| `/articles/portfolio-webgl-hero-shader.html` | `articles/…` | Front-end — the WebGL ember hero shader (21 Aug 2026) |
+| `/articles/designing-dark-cinematic-websites.html` | `articles/…` | Design — dark cinematic interfaces (17 Jul 2026) |
+| `/articles/static-site-launch-checklist.html` | `articles/…` | Checklist — static site launch checklist (9 Jun 2026) |
+| `/about.html` | `about.html` | About, stack, selected projects, FAQ |
+| `/contact.html` | `contact.html` | Contact options, brief template, FAQ |
+| `/privacy.html` | `privacy.html` | Privacy policy (cookies, consent, Google AdSense, opt-outs) |
+| `/terms.html` | `terms.html` | Terms of use |
+| `/404.html` | `404.html` | Custom not-found page |
 
 ---
 
 ## What's inside
 
-- Custom WebGL "liquid ember" hero shader
-- Custom cursor, magnetic buttons, 3D tilt project cards
+- Custom WebGL "liquid ember" hero shader (pixel budget, 30 fps cap, software-renderer fallback)
+- Custom cursor, magnetic buttons, 3D tilt project cards (fine pointers only, disabled under reduced motion)
 - Screenshot gallery with a keyboard-accessible lightbox (`<dialog>`)
 - "Download Now" dropdown that serves the Android APK and Windows ZIP builds
 - Scroll reveals, marquees, scroll progress bar
+- Writing section: six long-form articles with sticky table of contents, breadcrumbs and prev/next links
+- Cookie consent banner that blocks ad/measurement scripts until the visitor accepts
 - Fully responsive layout with a mobile menu
-- Accessible markup: skip link, focus states, reduced-motion support
-- Local fonts loaded from Google Fonts (Syne, DM Sans, Instrument Serif)
+- Accessible markup: skip link, focus states, reduced-motion support, no-JS reveal fallback
+- Fonts from Google Fonts (Syne, DM Sans, Instrument Serif)
 
 ```
 mhsuraj-portfolio/
 ├── index.html
-├── styles.css
-├── script.js
+├── articles.html
+├── about.html
+├── contact.html
+├── privacy.html
+├── terms.html
+├── 404.html
+├── articles/
+│   ├── redline-esports-tournament-platform.html
+│   ├── detain-me-threejs-browser-game.html
+│   ├── shadow-of-labyrinth-release.html
+│   ├── portfolio-webgl-hero-shader.html
+│   ├── designing-dark-cinematic-websites.html
+│   └── static-site-launch-checklist.html
+├── styles.css          # homepage styles + design tokens
+├── inner.css           # inner-page styles (writing, legal, consent, 404)
+├── script.js           # homepage interactions + WebGL hero
+├── page.js             # inner-page interactions (no WebGL)
+├── consent.js          # cookie consent + gated ad scripts
+├── sitemap.xml
+├── robots.txt
+├── ads.txt
+├── CNAME
 ├── README.md
 └── assets/
     ├── favicon.svg
@@ -117,6 +161,48 @@ To ship a new version:
    `data-src` / `data-alt` / `data-caption` attributes on `[data-gallery-thumb]`.
 
 The lightbox has no external dependencies; previous/next arrows and `Esc` work while it is open.
+
+---
+
+## AdSense and privacy compliance
+
+The site was expanded and cleaned up to meet Google AdSense policies
+("Google-served ads on screens without publisher content" and "Low-value content").
+Keep these invariants when editing:
+
+- **Content first.** Every page carries real editorial content — six original articles
+  (700–1,400 words each), about, contact, privacy and terms. Do not add thin pages that
+  only exist to hold ad units.
+- **No ads on thin screens.** Never place ad code on `404.html`, the cookie banner,
+  navigation, empty states, or inside the game/project subdomains' app screens
+  (`detainme.hindcraft.online` is a separate deployment with a separate publisher id
+  and is out of scope for this repo).
+- **Consent before ads.** Ad or measurement scripts must not load until the visitor
+  accepts the cookie banner. Load them through `consent.js` by marking the script:
+  ```html
+  <script async type="text/plain" data-consent="ads"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7617569175133780"
+          crossorigin="anonymous"></script>
+  ```
+  `consent.js` stores the choice in `localStorage` (`hindcraft-consent-v1`) and swaps
+  every matching placeholder for a live script only after "Accept".
+- **Publisher meta tag.** Every page keeps
+  `<meta name="google-adsense-account" content="ca-pub-7617569175133780" />`.
+- **`ads.txt`** at the site root contains
+  `google.com, pub-7617569175133780, DIRECT, f0000000000000`.
+- **Privacy policy** (`privacy.html`) names cookies, Google and its partners, consent,
+  and the opt-out links (`adssettings.google.com`, `aboutads.info/choices`). Update it
+  if you add analytics, a contact form or another ad partner.
+- **Sitemap** (`sitemap.xml`) must list every public page. When you publish a new
+  article, add it to `sitemap.xml`, `articles.html`, the homepage writing strip and
+  the prev/next links of its neighbours.
+
+**After deploying, in AdSense:**
+
+1. Add/verify `hindcraft.online` under **Sites** (the meta tag is already in every page head).
+2. Under **Privacy & messaging**, enable a Google-certified CMP (GDPR message) for EEA/UK traffic.
+3. Check **Sites → ads.txt** shows "Authorized".
+4. Only then click **Request review**. Ads will not show until the site is approved.
 
 ---
 

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070707" />
+  <script>document.documentElement.classList.add("js");</script>
+
+  <title>Building Redline Esports: a tournament platform that runs on trust | MHSURAJ</title>
+  <meta name="description" content="A case study of Redline Esports — how a Free Fire MAX community platform handles squad registration, Google sign-in, live points tables, wallets and public prize proof with Firebase." />
+  <meta name="author" content="MHSURAJ" />
+  <link rel="canonical" href="https://hindcraft.online/articles/redline-esports-tournament-platform.html" />
+  <meta name="google-adsense-account" content="ca-pub-7617569175133780" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Building Redline Esports: a tournament platform that runs on trust" />
+  <meta property="og:description" content="Squad registration, live points tables, wallets and public prize proof — the product decisions behind a community tournament platform for Free Fire MAX." />
+  <meta property="og:image" content="https://hindcraft.online/assets/work-redline-home.jpg" />
+  <meta property="og:url" content="https://hindcraft.online/articles/redline-esports-tournament-platform.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Building Redline Esports: a tournament platform that runs on trust" />
+  <meta name="twitter:description" content="Squad registration, live points tables, wallets and public prize proof — the product decisions behind a community tournament platform for Free Fire MAX." />
+  <meta name="twitter:image" content="https://hindcraft.online/assets/work-redline-home.jpg" />
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../inner.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../" aria-label="MHSURAJ. — home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">MHSURAJ<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../#work" class="nav__link">Work</a>
+        <a href="../#services" class="nav__link">Services</a>
+        <a href="../articles.html" class="nav__link" aria-current="page">Writing</a>
+        <a href="../about.html" class="nav__link">About</a>
+        <a href="../contact.html" class="nav__link">Contact</a>
+      </nav>
+
+      <a class="btn btn--compact btn--ghost header-cta" href="../contact.html">
+        <span>Let's talk</span>
+        <span class="btn__arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+      <a href="../#work"><span>01</span> Work</a>
+      <a href="../#services"><span>02</span> Services</a>
+      <a href="../articles.html"><span>03</span> Writing</a>
+      <a href="../about.html"><span>04</span> About</a>
+      <a href="../contact.html"><span>05</span> Contact</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <p>Full-stack developer &amp; UI designer</p>
+      <a href="https://www.fiverr.com/suraj_biswas001" data-fiverr target="_blank" rel="noopener">Hire me on Fiverr <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <main id="main" class="page-main">
+    <div class="container">
+      <div class="article-layout">
+        <aside class="article-aside" aria-label="On this page">
+          <p class="article-aside__label">On this page</p>
+          <nav class="toc" aria-label="Table of contents">
+            <a href="#the-problem">Trust is the product</a>
+            <a href="#what-shipped">What the platform does</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#registration">Registration that protects the bracket</a>
+            <a href="#wallets">Wallets and public proof</a>
+            <a href="#design">Designing for phones at midnight</a>
+            <a href="#lessons">What I would do differently</a>
+          </nav>
+        </aside>
+
+        <article class="article">
+          <nav aria-label="Breadcrumb">
+            <ol class="crumbs">
+              <li><a href="../">Home</a></li>
+              <li><a href="../articles.html">Writing</a></li>
+              <li><span aria-current="page">Redline Esports</span></li>
+            </ol>
+          </nav>
+
+          <p class="article__meta">
+            <span>Case study</span>
+            <time datetime="2026-11-12">12 November 2026</time>
+            <span>9 min read</span>
+          </p>
+
+          <h1 class="article__title">Building Redline Esports: a tournament platform that runs on <em>trust</em></h1>
+
+          <p class="article__lede">
+            Community tournaments for Free Fire MAX usually live in a Discord server and
+            a spreadsheet. Redline Esports replaces that with a real product: Google
+            sign-in, squad registration, live points tables, wallets for prize payouts
+            and an admin console — all wrapped in a black-and-red identity built for
+            players who mostly arrive on a phone.
+          </p>
+
+          <div class="prose">
+            <h2 id="the-problem">Trust is the product</h2>
+            <p>
+              In a paid community tournament, the hardest problem is not the bracket. It
+              is belief. Players have to believe that the squad list is real, that the
+              room ID will actually arrive, that the points table was not edited after
+              the fact, and that the prize money exists. Every one of those doubts is a
+              reason to skip the next event.
+            </p>
+            <p>
+              So when I designed Redline, I did not start with a feature list. I started
+              with the questions a suspicious player asks:
+            </p>
+            <ul>
+              <li><strong>Is my squad actually registered?</strong> The player screen shows the approval status instead of a “submitted, good luck” message.</li>
+              <li><strong>When do I get the room?</strong> The room ID and password drop in Discord five minutes before the match starts, and the rules page says so up front.</li>
+              <li><strong>Did the points change fairly?</strong> A points table is posted after every match.</li>
+              <li><strong>Will I be paid?</strong> Prize proof is posted publicly.</li>
+            </ul>
+            <p>
+              None of those are clever engineering. They are product decisions, and they
+              shaped every screen that came after.
+            </p>
+
+            <h2 id="what-shipped">What the platform actually does</h2>
+            <p>
+              Redline is two products sharing one database. On the public side there is
+              the marketing site, the tournament list, the registration flow and the
+              player's own status screen. On the other side there is an admin console
+              where the organiser creates matches, reviews squads, manages wallets and
+              runs the payouts.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Area</th><th>What it does</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Public site</td><td>Tournament listings, how-it-works, rules in short, Discord link</td></tr>
+                  <tr><td>Player flow</td><td>Google sign-in, squad form with four Free Fire UIDs, approval status, room updates</td></tr>
+                  <tr><td>Admin console</td><td>Create and lock matches, verify UIDs, manage registrations, wallets and payouts</td></tr>
+                  <tr><td>Fair play</td><td>One UID per squad per tournament, no emulators or teaming, disputes handled in Discord</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              The public site is intentionally short. Players want three things fast: what
+              the tournament is, how to register, and what the rules say. The long-form
+              detail lives in Discord, where the community already is.
+            </p>
+
+            <h2 id="architecture">Architecture: a static front end with Firebase behind it</h2>
+            <p>
+              Redline is a static front end backed by Firebase. Google sign-in goes through
+              Firebase Authentication, tournament and registration data live in Firestore,
+              and the admin console is the same front end with extra screens that only
+              approved accounts can see.
+            </p>
+            <p>
+              That choice kept the moving parts small. There is no server to patch for a
+              community that plays mostly at night, and no cold start between opening the
+              registration form and seeing it saved. All of the behaviour that needs
+              protection — who can edit a match, who can approve a squad, who can change
+              a wallet — is enforced by Firestore security rules keyed to the signed-in
+              user, not by hiding buttons in the interface.
+            </p>
+            <div class="callout">
+              <p><strong>Rule of thumb:</strong> if a decision affects money or fairness, the client only <em>requests</em> it. The database rules decide whether it is allowed.</p>
+            </div>
+            <p>
+              I also kept the admin console in the same codebase as the public site. One
+              deploy ships both, and there is no second app to keep in sync when a field
+              is added to a registration.
+            </p>
+
+            <h2 id="registration">Registration that protects the bracket</h2>
+            <p>
+              A squad is four players, each with their own Free Fire UID, and a tournament
+              can have dozens of squads competing for the same slots. That makes the
+              registration form the most important screen in the product — and the easiest
+              one to get wrong.
+            </p>
+            <p>The flow is deliberately linear:</p>
+            <ol>
+              <li><strong>Sign in with Google.</strong> The account is the identity; no passwords to reset at 11 p.m. before a match.</li>
+              <li><strong>Fill the squad form.</strong> Team name plus the four UIDs. The player is shown exactly what they typed before submitting.</li>
+              <li><strong>Wait for verification.</strong> The organiser checks every UID and approves the squad. The player screen shows the status.</li>
+              <li><strong>Get the room.</strong> Approved players receive the room ID and password in Discord five minutes before the match.</li>
+            </ol>
+            <p>
+              On the admin side, the console has to make verification quick and make
+              mistakes visible. The most important check is the duplicate rule: one UID
+              can only appear in one squad per tournament. If an organiser lets the same
+              player register twice, the bracket loses its meaning and the disputes channel
+              fills up. Enforcing it at review time — before approval rather than after a
+              complaint — turns a policy on a rules page into something the product
+              actually does.
+            </p>
+
+            <h2 id="wallets">Wallets, payouts and public proof</h2>
+            <p>
+              Prize money is the part where a tournament platform stops being a hobby.
+              Redline keeps a wallet per player or team, held by the admin, so prize
+              credits and withdrawals are recorded instead of remembered. The wallet is
+              not decorative: every movement is a transaction the console can show, which
+              makes it possible to answer “did I receive my winnings?” with a record
+              rather than a screenshot.
+            </p>
+            <p>
+              The second half of trust is proof. Winners and payouts are posted publicly,
+              so the community can verify the claims without asking the organiser. That
+              one habit — making results visible to everyone — does more for a small
+              tournament community than any amount of branding.
+            </p>
+            <ul>
+              <li>Points table posted after every match</li>
+              <li>Prize payouts shown with public proof</li>
+              <li>Ban list applies across every event, not just one tournament</li>
+              <li>Disputes handled in a dedicated Discord channel with a final call from the organiser</li>
+            </ul>
+
+            <h2 id="design">Designing for phones at midnight</h2>
+            <p>
+              The visual language is classic esports: near-black surfaces, a single hot
+              red, condensed uppercase display type, diagonal cuts and broadcast-style
+              labels. But the layout is not a poster. Nearly every registration happens
+              on a phone, often late at night, which set the priorities:
+            </p>
+            <ul>
+              <li><strong>Big tap targets and short forms.</strong> Four UID fields, one team name, no optional questions before the player is registered.</li>
+              <li><strong>Status over ceremony.</strong> Once submitted, the player screen answers “am I in?” before anything else.</li>
+              <li><strong>One clear primary action per screen.</strong> Register, log in, join Discord. Everything else is secondary.</li>
+              <li><strong>Dark by default.</strong> A black page with red accents is easier on the eyes at 1 a.m. and matches how the game itself looks.</li>
+            </ul>
+            <p>
+              The marketing copy does the same job as the UI: short sentences, concrete
+              promises, no vague “premium gaming experience” filler. “Room ID shared five
+              minutes before start” tells a player more than an entire paragraph about
+              excellence.
+            </p>
+
+            <h2 id="lessons">What I would do differently</h2>
+            <p>
+              Redline works because the scope was kept honest: registration, matches,
+              wallets, proof. Things I would revisit for a second version:
+            </p>
+            <ul>
+              <li><strong>Automate UID checks earlier.</strong> Manual verification builds trust but does not scale past a certain number of squads per week.</li>
+              <li><strong>Put the points table history on the player screen.</strong> It exists for the organiser; players should see their own placement over time.</li>
+              <li><strong>Add email or Discord notifications.</strong> Relying on players checking a status page is a habit you have to train.</li>
+            </ul>
+            <p>
+              If there is one takeaway from building Redline, it is this: a community
+              product earns trust through small, boring promises kept consistently — a
+              status that is always accurate, a room that is always on time, a payout
+              that is always proven.
+            </p>
+            <p>
+              You can see the platform at
+              <a href="https://redline.hindcraft.online" target="_blank" rel="noopener">redline.hindcraft.online</a>.
+              If you need something similar for your own community, <a href="../contact.html">tell me what you are planning</a>.
+            </p>
+          </div>
+
+          <div class="article-footer">
+            <ul class="tags" aria-label="Topics">
+              <li>Case study</li>
+              <li>Full-stack</li>
+              <li>Firebase</li>
+              <li>UI / UX</li>
+            </ul>
+            <a class="text-link" href="../articles.html">All writing <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <nav class="article-nav" aria-label="More articles">
+            <a href="./detain-me-threejs-browser-game.html" aria-label="Next article: Rebuilding a Unity stealth mission for the browser with Three.js">
+              <span>Next article</span>
+              <strong>Rebuilding a Unity stealth mission for the browser</strong>
+            </a>
+            <a href="./static-site-launch-checklist.html" aria-label="Also read: The launch checklist I run on every static site">
+              <span>Also read</span>
+              <strong>The launch checklist I run on every static site</strong>
+            </a>
+          </nav>
+
+          <div class="cta-band">
+            <h2>Building a platform for your <em>community?</em></h2>
+            <p>
+              I build registration flows, admin consoles, wallets and live dashboards
+              end-to-end. Tell me the goal and I will reply with a clear scope and plan.
+            </p>
+            <div class="cta-band__actions">
+              <a class="btn btn--primary" href="../contact.html">
+                <span>Start a project</span>
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn--outline" href="https://redline.hindcraft.online" target="_blank" rel="noopener">
+                <span>Visit Redline live</span>
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <a class="brand" href="../" aria-label="MHSURAJ. — home">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <span class="brand__name">MHSURAJ<span class="brand__dot">.</span></span>
+          </a>
+          <p>Full-stack developer &amp; UI designer.<br />Building for the web, from India to the world.</p>
+        </div>
+
+        <div class="site-footer__cols">
+          <div class="site-footer__col">
+            <h3>Explore</h3>
+            <a href="../#work">Work</a>
+            <a href="../#services">Services</a>
+            <a href="../articles.html">Writing</a>
+            <a href="../about.html">About</a>
+          </div>
+          <div class="site-footer__col">
+            <h3>Connect</h3>
+            <a href="https://www.fiverr.com/suraj_biswas001" data-fiverr target="_blank" rel="noopener">Fiverr <span aria-hidden="true">↗</span></a>
+            <a href="mailto:surushannu@gmail.com" data-email>Email</a>
+            <a href="../contact.html">Start a project</a>
+          </div>
+          <div class="site-footer__col">
+            <h3>Info</h3>
+            <a href="../privacy.html">Privacy policy</a>
+            <a href="../terms.html">Terms of use</a>
+            <a href="../sitemap.xml">Sitemap</a>
+            <a href="#main">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© <span id="year">2026</span> MHSURAJ. All rights reserved.</p>
+        <p>Built from scratch. No templates.</p>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="consent" id="consent-banner" role="region" aria-label="Cookie consent" hidden>
+    <p class="consent__text">
+      No tracking cookies load until you choose. With your permission, Google and its
+      partners may use cookies to serve and measure ads. Details in the
+      <a href="../privacy.html">privacy policy</a>.
+    </p>
+    <div class="consent__actions">
+      <button class="btn btn--outline btn--compact" type="button" data-consent-choice="denied">Decline</button>
+      <button class="btn btn--primary btn--compact" type="button" data-consent-choice="granted">Accept</button>
+    </div>
+  </aside>
+
+  <noscript>
+    <style>
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+
+  <script src="../page.js" defer></script>
+  <script src="../consent.js" defer></script>
+</body>
+</html>

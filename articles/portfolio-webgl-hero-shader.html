@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070707" />
+  <script>document.documentElement.classList.add("js");</script>
+
+  <title>Anatomy of this portfolio: a WebGL ember hero that doesn't melt the page | MHSURAJ</title>
+  <meta name="description" content="A close look at the WebGL hero shader behind this portfolio — nested domain-warped noise, a 1.25 megapixel budget, a 30 fps cap, software-renderer fallbacks and reduced-motion handling." />
+  <meta name="author" content="MHSURAJ" />
+  <link rel="canonical" href="https://hindcraft.online/articles/portfolio-webgl-hero-shader.html" />
+  <meta name="google-adsense-account" content="ca-pub-7617569175133780" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Anatomy of this portfolio: a WebGL ember hero that doesn't melt the page" />
+  <meta property="og:description" content="Nested domain-warped noise, a 1.25 megapixel budget, a 30 fps cap and honest fallbacks — how the liquid ember background is built." />
+  <meta property="og:image" content="https://hindcraft.online/assets/og-image.jpg" />
+  <meta property="og:url" content="https://hindcraft.online/articles/portfolio-webgl-hero-shader.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Anatomy of this portfolio: a WebGL ember hero that doesn't melt the page" />
+  <meta name="twitter:description" content="Nested domain-warped noise, a 1.25 megapixel budget, a 30 fps cap and honest fallbacks — how the liquid ember background is built." />
+  <meta name="twitter:image" content="https://hindcraft.online/assets/og-image.jpg" />
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../inner.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../" aria-label="MHSURAJ. — home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">MHSURAJ<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../#work" class="nav__link">Work</a>
+        <a href="../#services" class="nav__link">Services</a>
+        <a href="../articles.html" class="nav__link" aria-current="page">Writing</a>
+        <a href="../about.html" class="nav__link">About</a>
+        <a href="../contact.html" class="nav__link">Contact</a>
+      </nav>
+
+      <a class="btn btn--compact btn--ghost header-cta" href="../contact.html">
+        <span>Let's talk</span>
+        <span class="btn__arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+      <a href="../#work"><span>01</span> Work</a>
+      <a href="../#services"><span>02</span> Services</a>
+      <a href="../articles.html"><span>03</span> Writing</a>
+      <a href="../about.html"><span>04</span> About</a>
+      <a href="../contact.html"><span>05</span> Contact</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <p>Full-stack developer &amp; UI designer</p>
+      <a href="https://www.fiverr.com/suraj_biswas001" data-fiverr target="_blank" rel="noopener">Hire me on Fiverr <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <main id="main" class="page-main">
+    <div class="container">
+      <div class="article-layout">
+        <aside class="article-aside" aria-label="On this page">
+          <p class="article-aside__label">On this page</p>
+          <nav class="toc" aria-label="Table of contents">
+            <a href="#design-tokens">Design tokens first</a>
+            <a href="#shader">The liquid ember shader</a>
+            <a href="#budget">A pixel budget, not a resolution</a>
+            <a href="#frame">Spend frames only when watched</a>
+            <a href="#fallback">Fallbacks and reduced motion</a>
+            <a href="#motion">Motion everywhere else</a>
+            <a href="#a11y">Accessibility is part of the look</a>
+            <a href="#no-framework">No framework, no build step</a>
+          </nav>
+        </aside>
+
+        <article class="article">
+          <nav aria-label="Breadcrumb">
+            <ol class="crumbs">
+              <li><a href="../">Home</a></li>
+              <li><a href="../articles.html">Writing</a></li>
+              <li><span aria-current="page">The ember hero shader</span></li>
+            </ol>
+          </nav>
+
+          <p class="article__meta">
+            <span>Front-end</span>
+            <time datetime="2026-08-21">21 August 2026</time>
+            <span>10 min read</span>
+          </p>
+
+          <h1 class="article__title">Anatomy of this portfolio: a WebGL ember hero that doesn't <em>melt the page</em></h1>
+
+          <p class="article__lede">
+            The first thing most visitors notice is the background: slow, molten orange
+            light drifting across black. It looks expensive. It is not — or rather, it
+            is not allowed to be. This is how the hero shader works and how every part
+            of it is fenced in so the rest of the site stays fast.
+          </p>
+
+          <div class="prose">
+            <h2 id="design-tokens">Design tokens first</h2>
+            <p>
+              Before any JavaScript, the look is defined in CSS custom properties:
+              a near-black background (<code>#070707</code>), warm off-white text
+              (<code>#f2efe8</code>), muted greys, and a single accent
+              (<code>#ff5a1f</code>). Three typefaces do the rest — <strong>Syne</strong>
+              for heavy display headings, <strong>DM Sans</strong> for body copy and
+              <strong>Instrument Serif</strong> italic for the one word in each headline
+              that gets to be poetic.
+            </p>
+            <p>
+              The shader uses the same palette in linear-ish floats: a deep brown-black
+              <code>vec3(0.012, 0.009, 0.007)</code>, an ember
+              <code>vec3(0.95, 0.19, 0.035)</code> and a hot glow
+              <code>vec3(1.0, 0.55, 0.22)</code>. Nothing in the canvas invents a colour
+              that is not in the CSS.
+            </p>
+
+            <h2 id="shader">The liquid ember shader</h2>
+            <p>
+              The whole effect is a single full-screen triangle drawn with WebGL 1. There
+              is no scene graph, no Three.js, no textures — just a vertex shader that
+              passes through a clip-space triangle and a fragment shader that computes
+              each pixel's colour from position, time and the slowly interpolated mouse
+              position.
+            </p>
+            <p>
+              The building block is a four-octave fractal noise (<code>fbm</code>):
+              value noise averaged at doubling frequency with a small rotation between
+              octaves, so the pattern never lines up on a grid. The interesting part is
+              what gets fed into it — <em>domain warping</em>, applied twice:
+            </p>
+            <pre><code>vec2 q = vec2(
+  fbm(p * 1.7 + vec2(0.0, t)),
+  fbm(p * 1.7 + vec2(5.2, 1.3) - t)
+);
+
+vec2 r = vec2(
+  fbm(p * 1.7 + 3.2 * q + vec2(1.7, 9.2) + 0.8 * t),
+  fbm(p * 1.7 + 3.2 * q + vec2(8.3, 2.8) - 0.7 * t)
+);
+
+float f = fbm(p * 1.7 + 3.2 * r + m * 0.10);</code></pre>
+            <p>
+              The first warp bends the noise field into slow swirls. The second warps the
+              warped field, producing the curling, liquid look. The mouse offset
+              <code>m * 0.10</code> nudges the final field toward the pointer, which is
+              what makes the light feel like it notices you.
+            </p>
+            <p>Colour and finishing touches are four lines:</p>
+            <ul>
+              <li><strong>Base mix:</strong> <code>mix(deep, ember, smoothstep(0.22, 0.94, f))</code> — soft threshold, no hard edges.</li>
+              <li><strong>Hot spots:</strong> a second mix toward the glow colour driven by the length of the warp vector <code>r</code>.</li>
+              <li><strong>A diagonal beam:</strong> a <code>smoothstep</code> band along <code>p.y + p.x * 0.34</code>, added at 5.5% opacity, like light through a window.</li>
+              <li><strong>Vignette and grain:</strong> brightness falls off toward the edges, and a tiny per-pixel hash adds film grain so gradients never band.</li>
+            </ul>
+
+            <h2 id="budget">A pixel budget, not a resolution</h2>
+            <p>
+              This shader evaluates 13 noise fields per pixel. At a full 4K canvas on a
+              high-DPI laptop, that is tens of millions of noise samples per frame for a
+              background nobody is supposed to stare at. So the canvas does not use the
+              screen's resolution — it uses a <strong>pixel budget</strong>:
+            </p>
+            <pre><code>const pixelBudget = 1_250_000;
+const budgetScale = Math.sqrt(pixelBudget / (cssWidth * cssHeight));
+dpr = Math.min(window.devicePixelRatio || 1, 1.5, budgetScale);</code></pre>
+            <p>
+              The effective device-pixel ratio is capped at 1.5 and scaled down further
+              once the canvas would exceed 1.25 million pixels. A big desktop hero ends
+              up rendering softer than native — which suits a blurry, molten background
+              perfectly — while keeping the fragment cost bounded on every screen size.
+            </p>
+            <p>
+              The context itself asks for as little as possible: no alpha, no antialiasing,
+              no depth buffer, no stencil buffer and <code>powerPreference: "low-power"</code>.
+            </p>
+
+            <h2 id="frame">Spend frames only when someone is watching</h2>
+            <p>
+              A beautiful loop that runs when the tab is hidden or the hero is scrolled
+              off screen is just a battery heater. Three mechanisms prevent that:
+            </p>
+            <ul>
+              <li><strong>A 30 fps cap.</strong> The draw loop skips any frame that arrives less than 32 ms after the last one. A background this slow does not need 120 fps.</li>
+              <li><strong>An IntersectionObserver on the hero.</strong> When the hero leaves the viewport, the loop stops requesting frames; when it comes back, it resumes.</li>
+              <li><strong><code>visibilitychange</code>.</strong> Hidden tab means no drawing at all.</li>
+            </ul>
+            <p>
+              Chromium's software rasterizer (SwiftShader) and similar headless or
+              GPU-less renderers are detected through <code>WEBGL_debug_renderer_info</code>.
+              If the renderer name matches a software fallback, the canvas is hidden
+              immediately instead of burning a CPU core — the CSS ember gradients behind
+              it take over. If the WebGL context is lost for any reason, the same thing
+              happens quietly.
+            </p>
+
+            <h2 id="fallback">Fallbacks and reduced motion</h2>
+            <p>
+              Under <code>prefers-reduced-motion: reduce</code>, the shader still renders
+              one frame — with time frozen at a chosen value and the mouse at a neutral
+              position — and then stops. You get the same hero image without any motion.
+              If WebGL is unavailable altogether, the canvas is removed from the layout
+              and the CSS gradient shows instead.
+            </p>
+            <p>
+              That layering matters: the page never depends on WebGL to look finished.
+              The canvas is an enhancement on top of a styled hero, not a requirement.
+            </p>
+
+            <h2 id="motion">Motion everywhere else</h2>
+            <p>
+              The rest of the site follows the same restraint:
+            </p>
+            <ul>
+              <li><strong>Reveals use IntersectionObserver</strong>, not scroll handlers. Elements fade and rise once, then the observer disconnects.</li>
+              <li><strong>Scroll listeners are passive</strong> and do their work in <code>requestAnimationFrame</code> — the header’s scroll state and the progress bar never block the main thread.</li>
+              <li><strong>The custom cursor, magnetic buttons and tilt cards</strong> only activate on fine pointers (a real mouse) and never under reduced motion. On touch devices they simply do not exist.</li>
+              <li><strong>The screenshot lightbox is a native <code>&lt;dialog&gt;</code></strong>: focus trapping and Escape-to-close come from the browser instead of a hand-rolled modal.</li>
+            </ul>
+
+            <h2 id="a11y">Accessibility is part of the aesthetic</h2>
+            <p>
+              A dark cinematic site is not an excuse for low contrast. Body text is a warm
+              off-white on near-black, muted text is picked to stay comfortably readable,
+              and the orange accent is used for large text, labels and interactive states
+              — not for long paragraphs. Focus styles are visible, a skip link jumps
+              straight to content, and every animation has a reduced-motion path. The
+              <code>&lt;noscript&gt;</code> block forces all revealed content visible when
+              scripts are blocked.
+            </p>
+
+            <h2 id="no-framework">No framework, no build step</h2>
+            <p>
+              This portfolio is hand-written HTML, one CSS file and one JavaScript file.
+              There is no package manager, no bundler and no hydration cost. GitHub Pages
+              serves the files as they are, which means the page starts painting as soon
+              as the first HTML bytes arrive, and a decade from now it will still run
+              without a toolchain.
+            </p>
+            <p>
+              The shader is the loud part, and it is deliberately the only loud part. If
+              you are building a brand site and want a centrepiece like it — one that
+              respects slow devices and slow connections — <a href="../contact.html">let's talk</a>.
+            </p>
+          </div>
+
+          <div class="article-footer">
+            <ul class="tags" aria-label="Topics">
+              <li>Front-end</li>
+              <li>WebGL</li>
+              <li>Performance</li>
+              <li>Accessibility</li>
+            </ul>
+            <a class="text-link" href="../articles.html">All writing <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <nav class="article-nav" aria-label="More articles">
+            <a href="./designing-dark-cinematic-websites.html" aria-label="Next article: Designing dark, cinematic interfaces that stay readable">
+              <span>Next article</span>
+              <strong>Designing dark, cinematic interfaces that stay readable</strong>
+            </a>
+            <a href="./shadow-of-labyrinth-release.html" aria-label="Also read: Shipping The Shadow of Labyrinth without an app store">
+              <span>Also read</span>
+              <strong>Shipping The Shadow of Labyrinth without an app store</strong>
+            </a>
+          </nav>
+
+          <div class="cta-band">
+            <h2>Want a site that feels like <em>this one?</em></h2>
+            <p>
+              Custom WebGL, motion systems and editorial layouts — hand-built to stay
+              fast on real phones, not just in a design file.
+            </p>
+            <div class="cta-band__actions">
+              <a class="btn btn--primary" href="../contact.html">
+                <span>Start a project</span>
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn--outline" href="../#work">
+                <span>See the work</span>
+                <span class="btn__arrow" aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <a class="brand" href="../" aria-label="MHSURAJ. — home">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <span class="brand__name">MHSURAJ<span class="brand__dot">.</span></span>
+          </a>
+          <p>Full-stack developer &amp; UI designer.<br />Building for the web, from India to the world.</p>
+        </div>
+
+        <div class="site-footer__cols">
+          <div class="site-footer__col">
+            <h3>Explore</h3>
+            <a href="../#work">Work</a>
+            <a href="../#services">Services</a>
+            <a href="../articles.html">Writing</a>
+            <a href="../about.html">About</a>
+          </div>
+          <div class="site-footer__col">
+            <h3>Connect</h3>
+            <a href="https://www.fiverr.com/suraj_biswas001" data-fiverr target="_blank" rel="noopener">Fiverr <span aria-hidden="true">↗</span></a>
+            <a href="mailto:surushannu@gmail.com" data-email>Email</a>
+            <a href="../contact.html">Start a project</a>
+          </div>
+          <div class="site-footer__col">
+            <h3>Info</h3>
+            <a href="../privacy.html">Privacy policy</a>
+            <a href="../terms.html">Terms of use</a>
+            <a href="../sitemap.xml">Sitemap</a>
+            <a href="#main">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© <span id="year">2026</span> MHSURAJ. All rights reserved.</p>
+        <p>Built from scratch. No templates.</p>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="consent" id="consent-banner" role="region" aria-label="Cookie consent" hidden>
+    <p class="consent__text">
+      No tracking cookies load until you choose. With your permission, Google and its
+      partners may use cookies to serve and measure ads. Details in the
+      <a href="../privacy.html">privacy policy</a>.
+    </p>
+    <div class="consent__actions">
+      <button class="btn btn--outline btn--compact" type="button" data-consent-choice="denied">Decline</button>
+      <button class="btn btn--primary btn--compact" type="button" data-consent-choice="granted">Accept</button>
+    </div>
+  </aside>
+
+  <noscript>
+    <style>
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+
+  <script src="../page.js" defer></script>
+  <script src="../consent.js" defer></script>
+</body>
+</html>

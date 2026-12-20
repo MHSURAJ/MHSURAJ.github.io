@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070707" />
+  <script>document.documentElement.classList.add("js");</script>
+
+  <title>The launch checklist I run on every static site | MHSURAJ</title>
+  <meta name="description" content="A practical pre-launch checklist for static and landing-page sites: DNS and HTTPS, canonical and Open Graph tags, Core Web Vitals, accessibility, sitemaps, security headers and ad readiness." />
+  <meta name="author" content="MHSURAJ" />
+  <link rel="canonical" href="https://hindcraft.online/articles/static-site-launch-checklist.html" />
+  <meta name="google-adsense-account" content="ca-pub-7617569175133780" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The launch checklist I run on every static site" />
+  <meta property="og:description" content="DNS, canonical URLs, Open Graph, sitemaps, Core Web Vitals, accessibility and security headers — the exact pre-flight list before a site goes live." />
+  <meta property="og:image" content="https://hindcraft.online/assets/og-image.jpg" />
+  <meta property="og:url" content="https://hindcraft.online/articles/static-site-launch-checklist.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The launch checklist I run on every static site" />
+  <meta name="twitter:description" content="DNS, canonical URLs, Open Graph, sitemaps, Core Web Vitals, accessibility and security headers — the exact pre-flight list before a site goes live." />
+  <meta name="twitter:image" content="https://hindcraft.online/assets/og-image.jpg" />
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../inner.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../" aria-label="MHSURAJ. — home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">MHSURAJ<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../#work" class="nav__link">Work</a>
+        <a href="../#services" class="nav__link">Services</a>
+        <a href="../articles.html" class="nav__link" aria-current="page">Writing</a>
+        <a href="../about.html" class="nav__link">About</a>
+        <a href="../contact.html" class="nav__link">Contact</a>
+      </nav>
+
+      <a class="btn btn--compact btn--ghost header-cta" href="../contact.html">
+        <span>Let's talk</span>
+        <span class="btn__arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+      <a href="../#work"><span>01</span> Work</a>
+      <a href="../#services"><span>02</span> Services</a>
+      <a href="../articles.html"><span>03</span> Writing</a>
+      <a href="../about.html"><span>04</span> About</a>
+      <a href="../contact.html"><span>05</span> Contact</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <p>Full-stack developer &amp; UI designer</p>
+      <a href="https://www.fiverr.com/suraj_biswas001" data-fiverr target="_blank" rel="noopener">Hire me on Fiverr <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <main id="main" class="page-main">
+    <div class="container">
+      <div class="article-layout">
+        <aside class="article-aside" aria-label="On this page">
+          <p class="article-aside__label">On this page</p>
+          <nav class="toc" aria-label="Table of contents">
+            <a href="#dns">1. DNS, domain and HTTPS</a>
+            <a href="#head">2. The document head</a>
+            <a href="#performance">3. Performance budget</a>
+            <a href="#accessibility">4. Accessibility pass</a>
+            <a href="#seo">5. Crawlers and sharing</a>
+            <a href="#security">6. Security headers</a>
+            <a href="#ads">7. Ads and consent readiness</a>
+            <a href="#final">8. Final QA on real devices</a>
+          </nav>
+        </aside>
+
+        <article class="article">
+          <nav aria-label="Breadcrumb">
+            <ol class="crumbs">
+              <li><a href="../">Home</a></li>
+              <li><a href="../articles.html">Writing</a></li>
+              <li><span aria-current="page">Launch checklist</span></li>
+            </ol>
+          </nav>
+
+          <p class="article__meta">
+            <span>Checklist</span>
+            <time datetime="2026-06-09">9 June 2026</time>
+            <span>9 min read</span>
+          </p>
+
+          <h1 class="article__title">The launch checklist I run on every <em>static site</em></h1>
+
+          <p class="article__lede">
+            Most “website down” moments after a launch are not code bugs. They are a
+            missing DNS record, a canonical URL pointing at staging, or a hero image
+            that ships at 4 MB. This is the list I walk through before a site goes
+            live — written for static sites and landing pages, and used on this very
+            portfolio when it moved to its own domain.
+          </p>
+
+          <div class="prose">
+            <h2 id="dns">1. DNS, domain and HTTPS</h2>
+            <p>
+              Get the address right before anything else. For a GitHub Pages site on an
+              apex domain, that means four <code>A</code> records, four <code>AAAA</code>
+              records and a <code>CNAME</code> for <code>www</code>:
+            </p>
+            <ul>
+              <li><code>A @</code> → <code>185.199.108.153</code>, <code>185.199.109.153</code>, <code>185.199.110.153</code>, <code>185.199.111.153</code></li>
+              <li><code>AAAA @</code> → <code>2606:50c0:8000::153</code> … <code>8003::153</code></li>
+              <li><code>CNAME www</code> → <code>yourname.github.io</code></li>
+            </ul>
+            <p>
+              Then, in the repository: a <code>CNAME</code> file with the bare domain,
+              the custom domain saved in Pages settings, and <strong>Enforce HTTPS</strong>
+              switched on once the certificate has been issued. Check three things
+              afterwards: <code>https://domain</code> loads, <code>https://www.domain</code>
+              redirects to it, and the old <code>*.github.io</code> URL redirects too.
+             </p>
+            <div class="callout">
+              <p><strong>Watch out:</strong> a custom domain can only be claimed by one repository in a GitHub account. If Pages says the domain is “already taken”, clear the custom domain on the other repo first — that is usually an old landing page you forgot about.</p>
+            </div>
+
+            <h2 id="head">2. The document head</h2>
+            <p>A static page's head is its entire SEO and sharing configuration. I check every item:</p>
+            <ul>
+              <li><strong>Title and meta description</strong> — unique per page, written for a human, under roughly 60 and 155 characters.</li>
+              <li><strong>Canonical URL</strong> — absolute, on the live domain, with a trailing slash for the root.</li>
+              <li><strong>Open Graph and Twitter tags</strong> — <code>og:title</code>, <code>og:description</code>, <code>og:url</code>, <code>og:image</code> (1200×630), <code>twitter:card</code> and matching title/description/image. Always test the card in a chat app, not just in a validator.</li>
+              <li><strong>Language and viewport</strong> — <code>&lt;html lang="en"&gt;</code> and a proper viewport meta.</li>
+              <li><strong>Structured data</strong> — a small JSON-LD block (Person, Organization or Article) with the real URL and the same social links as the footer.</li>
+              <li><strong>Favicon and touch icon</strong> — an SVG favicon, a 180×180 PNG and a <code>theme-color</code>.</li>
+              <li><strong>Fonts</strong> — <code>preconnect</code> to the font hosts and <code>display=swap</code> so text paints before the webfont arrives.</li>
+            </ul>
+
+            <h2 id="performance">3. Performance budget</h2>
+            <p>
+              Static does not automatically mean fast. The usual suspects on a landing
+              page are images, fonts and animation scripts. My working budget:
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Asset</th><th>Target</th><th>How</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>HTML</td><td>&lt; 60 KB</td><td>No inline megabytes of data or SVG</td></tr>
+                  <tr><td>CSS</td><td>&lt; 80 KB uncompressed</td><td>One stylesheet, no utility framework bloat</td></tr>
+                  <tr><td>JavaScript</td><td>&lt; 60 KB</td><td>Vanilla or a tiny island; defer everything</td></tr>
+                  <tr><td>Hero image</td><td>&lt; 150 KB</td><td>AVIF/WebP with a JPEG fallback, compressed</td></tr>
+                  <tr><td>Total first load</td><td>&lt; 500 KB</td><td>Lazy-load below-the-fold media</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li>Every <code>&lt;img&gt;</code> has <code>width</code> and <code>height</code> to prevent layout shift, plus <code>loading="lazy" decoding="async"</code> when it is below the fold.</li>
+              <li>Any animated background runs in a capped loop, throttles when off screen or in a hidden tab, and falls back to static art under <code>prefers-reduced-motion</code>.</li>
+              <li>Scroll and pointer listeners are passive; nothing does layout reads in a tight loop.</li>
+              <li>Verify with Lighthouse on mobile emulation and, more importantly, in the Chrome Performance panel with CPU throttling on.</li>
+            </ul>
+
+            <h2 id="accessibility">4. Accessibility pass</h2>
+            <ul>
+              <li><strong>Keyboard only.</strong> Tab through the whole page. Every link, button and menu item must show a visible focus ring and be reachable in a logical order.</li>
+              <li><strong>Skip link.</strong> The first focusable element jumps to the main content.</li>
+              <li><strong>Landmarks.</strong> One <code>&lt;header&gt;</code>, one <code>&lt;main id="main"&gt;</code>, one <code>&lt;footer&gt;</code>, sections with real headings.</li>
+              <li><strong>Alt text</strong> on every meaningful image; <code>alt=""</code> on purely decorative ones.</li>
+              <li><strong>Contrast.</strong> Body text at 4.5:1 or better, large text at 3:1, focus rings visible on dark surfaces.</li>
+              <li><strong>Motion.</strong> Nothing flashes, nothing moves without a reduced-motion alternative, and no content is hidden behind an animation that may never complete.</li>
+              <li><strong>No-JS.</strong> With scripts disabled, the content must still be visible — reveal animations should only hide things once JavaScript has confirmed it can reveal them.</li>
+              <li><strong>Touch targets.</strong> At least 44×44 CSS pixels for anything tappable on a phone.</li>
+            </ul>
+
+            <h2 id="seo">5. Crawlers and sharing</h2>
+            <ul>
+              <li><code>robots.txt</code> allows crawling and points to the sitemap.</li>
+              <li><code>sitemap.xml</code> lists every real page with absolute URLs, and is updated whenever a page is added.</li>
+              <li>A real <code>404.html</code> with a way back home — never a blank or default hosting error page.</li>
+              <li>One <code>&lt;h1&gt;</code> per page; sections use <code>h2</code>/<code>h3</code> in order.</li>
+              <li>Internal links use real <code>href</code>s, not JavaScript <code>onclick</code> handlers — crawlers and middle-click both depend on them.</li>
+              <li>Submit the sitemap to Google Search Console after launch and request indexing for the important pages.</li>
+            </ul>
+
+            <h2 id="security">6. Security headers</h2>
+            <p>
+              On GitHub Pages you do not control response headers, so a custom server or
+              reverse proxy is where these go. On nginx I use a small, reusable snippet:
+            </p>
+            <pre><code>add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; object-src 'none'; base-uri 'self'" always;</code></pre>
+            <p>
+              A Content-Security-Policy is worth writing by hand for a static site —
+              because there is no backend, the policy can be tight: scripts only from
+              your own origin, no frames, no plugins. Add sources only when a real
+              feature needs them (payments, sign-in, ads). Then run the deployed URL
+              through a header checker to confirm the CDN or host has not stripped them.
+            </p>
+
+            <h2 id="ads">7. Ads and consent readiness</h2>
+            <p>
+              If the site is ever going to show ads — AdSense or anything else — set the
+              foundations up before applying:
+            </p>
+            <ul>
+              <li><strong>Real content first.</strong> A page that exists only to hold an ad unit gets rejected as low-value. Publish useful pages: about, contact, privacy policy, terms, and actual articles or product detail.</li>
+              <li><strong>Privacy policy</strong> that names cookies, third-party vendors including Google, and how visitors can opt out of personalised advertising.</li>
+              <li><strong>Consent banner</strong> that blocks ad and analytics scripts until the visitor accepts, and remembers the choice.</li>
+              <li><strong><code>ads.txt</code></strong> at the domain root with the exact publisher line from the ad account.</li>
+              <li><strong>No ads on thin screens.</strong> Navigation, empty states, error pages and game screens with no publisher content should never carry ad units.</li>
+            </ul>
+
+            <h2 id="final">8. Final QA on real devices</h2>
+            <ol>
+              <li>Open the site on a real phone over mobile data — not just device emulation.</li>
+              <li>Tap every nav link, footer link, button and download. Run a dead-link checker if there are more than a handful of pages.</li>
+              <li>Check the share preview in WhatsApp or Telegram with the real URL.</li>
+              <li>Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO = 100. Then judge with your own eyes on a throttled connection.</li>
+              <li>Verify the 404 page by visiting a URL that does not exist.</li>
+              <li>Confirm the redirects: <code>http</code> → <code>https</code>, <code>www</code> → apex (or the reverse), old domain → new domain.</li>
+              <li>Look at the page with images blocked, JavaScript disabled and reduced motion on. It should still be usable and readable.</li>
+            </ol>
+            <p>
+              A launch is not done when the page loads — it is done when every one of
+              these passes. If you would rather have someone else run this list on your
+              next site, <a href="../contact.html">send me the details</a>.
+            </p>
+          </div>
+
+          <div class="article-footer">
+            <ul class="tags" aria-label="Topics">
+              <li>Checklist</li>
+              <li>SEO</li>
+              <li>Performance</li>
+              <li>Launch</li>
+            </ul>
+            <a class="text-link" href="../articles.html">All writing <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <nav class="article-nav" aria-label="More articles">
+            <a href="./redline-esports-tournament-platform.html" aria-label="Next article: Building Redline Esports">
+              <span>Next article</span>
+              <strong>Building Redline Esports: a tournament platform that runs on trust</strong>
+            </a>
+            <a href="./designing-dark-cinematic-websites.html" aria-label="Also read: Designing dark, cinematic interfaces that stay readable">
+              <span>Also read</span>
+              <strong>Designing dark, cinematic interfaces that stay readable</strong>
+            </a>
+          </nav>
+
+          <div class="cta-band">
+            <h2>Need a launch that goes <em>smoothly?</em></h2>
+            <p>
+              I handle the build, the domain cutover, the performance pass and the
+              handover checklist — so launch day is boring.
+            </p>
+            <div class="cta-band__actions">
+              <a class="btn btn--primary" href="../contact.html">
+                <span>Start a project</span>
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn--outline" href="../#services">
+                <span>See services</span>
+                <span class="btn__arrow" aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <a class="brand" href="../" aria-label="MHSURAJ. — home">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <span class="brand__name">MHSURAJ<span class="brand__dot">.</span></span>
+          </a>
+          <p>Full-stack developer &amp; UI designer.<br />Building for the web, from India to the world.</p>
+        </div>
+
+        <div class="site-footer__cols">
+          <div class="site-footer__col">
+            <h3>Explore</h3>
+            <a href="../#work">Work</a>
+            <a href="../#services">Services</a>
+            <a href="../articles.html">Writing</a>
+            <a href="../about.html">About</a>
+          </div>
+          <div class="site-footer__col">
+            <h3>Connect</h3>
+            <a href="https://www.fiverr.com/suraj_biswas001" data-fiverr target="_blank" rel="noopener">Fiverr <span aria-hidden="true">↗</span></a>
+            <a href="mailto:surushannu@gmail.com" data-email>Email</a>
+            <a href="../contact.html">Start a project</a>
+          </div>
+          <div class="site-footer__col">
+            <h3>Info</h3>
+            <a href="../privacy.html">Privacy policy</a>
+            <a href="../terms.html">Terms of use</a>
+            <a href="../sitemap.xml">Sitemap</a>
+            <a href="#main">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© <span id="year">2026</span> MHSURAJ. All rights reserved.</p>
+        <p>Built from scratch. No templates.</p>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="consent" id="consent-banner" role="region" aria-label="Cookie consent" hidden>
+    <p class="consent__text">
+      No tracking cookies load until you choose. With your permission, Google and its
+      partners may use cookies to serve and measure ads. Details in the
+      <a href="../privacy.html">privacy policy</a>.
+    </p>
+    <div class="consent__actions">
+      <button class="btn btn--outline btn--compact" type="button" data-consent-choice="denied">Decline</button>
+      <button class="btn btn--primary btn--compact" type="button" data-consent-choice="granted">Accept</button>
+    </div>
+  </aside>
+
+  <noscript>
+    <style>
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+
+  <script src="../page.js" defer></script>
+  <script src="../consent.js" defer></script>
+</body>
+</html>
