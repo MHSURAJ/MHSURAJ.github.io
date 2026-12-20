@@ -9,7 +9,8 @@ Hand-written HTML, CSS, and JavaScript. No frameworks, no build step, no depende
 
 - Fiverr: <https://www.fiverr.com/suraj_biswas001>
 - Email: <surushannu@gmail.com>
-- Deployment URL assumed in the meta tags: <https://mhsuraj.github.io/>
+- Live site: <https://hindcraft.online/> (GitHub Pages custom domain, repo `MHSURAJ/MHSURAJ.github.io`)
+- Deployed metadata: `CNAME` (`hindcraft.online`), `ads.txt` (AdSense `pub-7617569175133780`), `robots.txt`, `sitemap.xml`
 
 ---
 
@@ -67,14 +68,23 @@ the contact copy, and the "Copy email" button.
 
 ### 2. Canonical / social URLs
 
-In `index.html`, the deployment URL is currently set to `https://mhsuraj.github.io/` in:
+In `index.html`, the deployment URL is set to `https://hindcraft.online/` in:
 
 - `<link rel="canonical" ...>`
 - `<meta property="og:url" ...>`
-- `og:image` / `twitter:image` (`https://mhsuraj.github.io/assets/og-image.jpg`)
+- `og:image` / `twitter:image` (`https://hindcraft.online/assets/og-image.jpg`)
 - The `"url"` field in the JSON-LD block
 
-If you deploy to `https://mhsuraj.github.io/<repo>/` instead, update all of those to that URL with a trailing slash.
+If the domain ever changes again, update all of those plus `CNAME`, `robots.txt`, and `sitemap.xml`.
+
+### DNS for `hindcraft.online` (GoDaddy)
+
+- `A @` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+- `AAAA @` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+- `CNAME www` → `mhsuraj.github.io`
+
+Then GitHub → repo **Settings → Pages → Custom domain**: `hindcraft.online`, wait for the
+certificate, and enable **Enforce HTTPS**.
 
 ### 3. Optional content
 
@@ -133,7 +143,7 @@ Then open <http://localhost:8080>.
 This folder already has a git repository with a `main` branch and the site committed.
 You only need to add your GitHub remote and push.
 
-### Option A — user site (`mhsuraj.github.io`) — recommended
+### Option A — user site + custom domain (`hindcraft.online`) — current setup
 
 The meta tags are already set up for this URL.
 
