@@ -11,7 +11,7 @@ Hand-written HTML, CSS, and JavaScript. No frameworks, no build step, no depende
 - Fiverr: <https://www.fiverr.com/suraj_biswas001>
 - Email: <surushannu@gmail.com>
 - Live site: <https://hindcraft.online/> (GitHub Pages custom domain `hindcraft.online`, repo `MHSURAJ/MHSURAJ.github.io`, HTTPS enforced)
-- AdSense publisher: `ca-pub-7617569175133780` (`google-adsense-account` meta on every page, `ads.txt` at the root)
+- AdSense publisher: `ca-pub-4019525355096782` (`google-adsense-account` meta + Auto ads code in every page head, `ads.txt` at the root)
 - Deployed metadata: `CNAME`, `ads.txt`, `robots.txt`, `sitemap.xml`, `.nojekyll`
 
 ---
@@ -174,22 +174,24 @@ Keep these invariants when editing:
   (700–1,400 words each), about, contact, privacy and terms. Do not add thin pages that
   only exist to hold ad units.
 - **No ads on thin screens.** Never place ad code on `404.html`, the cookie banner,
-  navigation, empty states, or inside the game/project subdomains' app screens
-  (`detainme.hindcraft.online` is a separate deployment with a separate publisher id
-  and is out of scope for this repo).
+  navigation or empty states. The old `detainme.hindcraft.online` game screen is a
+  separate deployment, but it uses the same AdSense publisher id — strip its ad script
+  (or exclude that subdomain in AdSense) so ads never show over a full-screen game.
 - **Consent before ads.** Ad or measurement scripts must not load until the visitor
-  accepts the cookie banner. Load them through `consent.js` by marking the script:
+  accepts the cookie banner. The Auto ads tag sits in every content page's `<head>` as
+  a placeholder that `consent.js` activates only after "Accept":
   ```html
   <script async type="text/plain" data-consent="ads"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7617569175133780"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4019525355096782"
           crossorigin="anonymous"></script>
   ```
   `consent.js` stores the choice in `localStorage` (`hindcraft-consent-v1`) and swaps
-  every matching placeholder for a live script only after "Accept".
+  every matching placeholder for a live script only after "Accept". Before consent,
+  no request is made to `googlesyndication.com`.
 - **Publisher meta tag.** Every page keeps
-  `<meta name="google-adsense-account" content="ca-pub-7617569175133780" />`.
+  `<meta name="google-adsense-account" content="ca-pub-4019525355096782" />`.
 - **`ads.txt`** at the site root contains
-  `google.com, pub-7617569175133780, DIRECT, f0000000000000`.
+  `google.com, pub-4019525355096782, DIRECT, f08c47fec0942fa0`.
 - **Privacy policy** (`privacy.html`) names cookies, Google and its partners, consent,
   and the opt-out links (`adssettings.google.com`, `aboutads.info/choices`). Update it
   if you add analytics, a contact form or another ad partner.
@@ -200,9 +202,10 @@ Keep these invariants when editing:
 **After deploying, in AdSense:**
 
 1. Add/verify `hindcraft.online` under **Sites** (the meta tag is already in every page head).
-2. Under **Privacy & messaging**, enable a Google-certified CMP (GDPR message) for EEA/UK traffic.
-3. Check **Sites → ads.txt** shows "Authorized".
-4. Only then click **Request review**. Ads will not show until the site is approved.
+2. In **Auto ads → Get code**, the code shown should be `client=ca-pub-4019525355096782` — it is already installed on every page, and the "code has been added" check should pass.
+3. Under **Privacy & messaging**, enable a Google-certified CMP (GDPR message) for EEA/UK traffic.
+4. Check **Sites → ads.txt** shows "Authorized".
+5. Only then click **Request review**. Ads will not show until the site is approved.
 
 ---
 
