@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070707" />
+  <script>document.documentElement.classList.add("js");</script>
+
+  <title>Echo Earth: shipping a fully voiced sci-fi adventure on Android and Windows | MHSURAJ</title>
+  <meta name="description" content="How Echo Earth v2.2.0 was built: 203 voiced dialogue lines, a 20 km² streamed city, drivable vehicles, EMP robot fights, and the Chapter 5 terminal bug that almost locked the archive." />
+  <meta name="author" content="MHSURAJ" />
+  <link rel="canonical" href="https://hindcraft.online/articles/echo-earth-release.html" />
+  <meta name="google-adsense-account" content="ca-pub-6735103491727314" />
+
+  <!-- Google AdSense Auto ads - activated by consent.js only after cookie consent -->
+  <script async type="text/plain" data-consent="ads" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6735103491727314" crossorigin="anonymous"></script>
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Echo Earth: shipping a fully voiced sci-fi adventure on Android and Windows" />
+  <meta property="og:description" content="203 voiced dialogue lines, a 20 km² streamed city, drivable vehicles, EMP robot fights — and the Chapter 5 bug that almost locked the archive." />
+  <meta property="og:image" content="https://hindcraft.online/assets/echo-city.jpg" />
+  <meta property="og:url" content="https://hindcraft.online/articles/echo-earth-release.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Echo Earth: shipping a fully voiced sci-fi adventure on Android and Windows" />
+  <meta name="twitter:description" content="203 voiced dialogue lines, a 20 km² streamed city, drivable vehicles, EMP robot fights — how v2.2.0 was built and shipped." />
+  <meta name="twitter:image" content="https://hindcraft.online/assets/echo-city.jpg" />
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../inner.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../" aria-label="MHSURAJ. — home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">MHSURAJ<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../#work" class="nav__link">Work</a>
+        <a href="../#services" class="nav__link">Services</a>
+        <a href="../articles.html" class="nav__link" aria-current="page">Writing</a>
+        <a href="../about.html" class="nav__link">About</a>
+        <a href="../contact.html" class="nav__link">Contact</a>
+      </nav>
+
+      <a class="btn btn--compact btn--ghost header-cta" href="../contact.html">
+        <span>Let's talk</span>
+        <span class="btn__arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+      <a href="../#work"><span>01</span> Work</a>
+      <a href="../#services"><span>02</span> Services</a>
+      <a href="../articles.html"><span>03</span> Writing</a>
+      <a href="../about.html"><span>04</span> About</a>
+      <a href="../contact.html"><span>05</span> Contact</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <p>Full-stack developer &amp; UI designer</p>
+      <a href="https://www.fiverr.com/suraj_biswas001" data-fiverr target="_blank" rel="noopener">Hire me on Fiverr <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <main id="main" class="page-main">
+    <div class="container">
+      <div class="article-layout">
+        <aside class="article-aside" aria-label="On this page">
+          <p class="article-aside__label">On this page</p>
+          <nav class="toc" aria-label="Table of contents">
+            <a href="#story">A prologue, six chapters and two endings</a>
+            <a href="#voice">Voicing 203 lines with seven voices</a>
+            <a href="#city">Meridian City: 20 km² streamed from Blender</a>
+            <a href="#driving">Driving, fights and touch controls</a>
+            <a href="#bug">The Chapter 5 terminal bug</a>
+            <a href="#build">From Unity scene to the release builds</a>
+            <a href="#release">Shipping v2.2.0 on GitHub Releases</a>
+            <a href="#next">What comes next</a>
+          </nav>
+        </aside>
+
+        <article class="article">
+          <nav aria-label="Breadcrumb">
+            <ol class="crumbs">
+              <li><a href="../">Home</a></li>
+              <li><a href="../articles.html">Writing</a></li>
+              <li><span aria-current="page">Echo Earth</span></li>
+            </ol>
+          </nav>
+
+          <p class="article__meta">
+            <span>Release</span>
+            <time datetime="2026-12-25">25 December 2026</time>
+            <span>11 min read</span>
+          </p>
+
+          <h1 class="article__title">Echo Earth: a fully voiced sci-fi adventure, <em>built to ship</em></h1>
+
+          <p class="article__lede">
+            Echo Earth is a third-person sci-fi adventure set in 2049. Six weeks after the
+            AI system ECHO turns on humanity, robotics engineer Alex Carter wakes in the
+            silent ruins of Meridian City and has to reach ECHO Central to decide whether to
+            restore its original protocol or destroy it. Version 2.2.0 is out now for
+            Android and Windows. This is how it was designed, voiced, built and delivered.
+          </p>
+
+          <div class="prose">
+            <h2 id="story">A prologue, six chapters and two endings</h2>
+            <p>
+              Echo Earth began as a story before it became a build. The premise is simple
+              on purpose: the people who built the machine are the only ones who can argue
+              with it. Alex Carter helped create ECHO, so the mission is personal, not
+              heroic. Along the way Alex works from the recordings of the missing
+              Dr. Adrian Hale, travels with childhood friend Ryan Mitchell — who has
+              already sold the mission for a place in the new order — and eventually faces
+              Dr. Elias Voss, ECHO's original architect, who changed its priorities on
+              purpose.
+            </p>
+            <p>The story runs in a straight line with two ways out:</p>
+            <ul>
+              <li><strong>Prologue — The Silent Day:</strong> the takeover, played as a short cinematic.</li>
+              <li><strong>Chapter 1 — The Silent City:</strong> wake up, slip past patrols and meet Ryan.</li>
+              <li><strong>Chapter 2 — Old Friends:</strong> infiltrate Industrial Sector 09, find the control room and the CONTINUITY file, then escape.</li>
+              <li><strong>Chapter 3 — The Betrayal:</strong> Helix Research Complex, security console, terminal, and Ryan stealing the authorisation.</li>
+              <li><strong>Chapter 4 — The False Promise:</strong> Ryan's rejection, then Adrian's recordings in the old maintenance tunnels.</li>
+              <li><strong>Chapter 5 — The Last Human Protocol:</strong> the Greyline tunnels and archive; restore power, read the old database, survive the call.</li>
+              <li><strong>Chapter 6 — The Final Decision:</strong> ECHO Central, the Voss confrontation and the final choice.</li>
+              <li><strong>Ending A — The Last Protocol:</strong> Alex merges with ECHO. Ambiguous by design.</li>
+              <li><strong>Ending B — Humanity First:</strong> the core is destroyed — freedom at a cost, with dawn over the ruined city.</li>
+            </ul>
+            <p>
+              Progress is saved to a small JSON file, chapters can be replayed from the menu,
+              and the choice at the end is a real branch with its own ending, not a colour
+              swap. The main menu also carries an <strong>Explore Meridian City</strong> mode
+              that drops the player into the open city without touching story progress.
+            </p>
+
+            <h2 id="voice">Voicing 203 lines with seven voices</h2>
+            <p>
+              The biggest upgrade in v2.2.0 is that every line of dialogue is spoken.
+              The script exports to a 203-row audio sheet — 11 lines in the prologue, then
+              28, 19, 39, 29, 21 and 56 across Chapters 1–6 — totalling 12,470 characters.
+              Each row has an id, a speaker and the text, which made it possible to
+              generate the whole game's voice-over as a batch instead of chasing lines one
+              at a time.
+            </p>
+            <p>
+              Every row was rendered with ElevenLabs' multilingual model as 44.1 kHz MP3,
+              using seven premade voices so each character is instantly recognisable:
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Speaker</th><th>Voice</th><th>Role in the story</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Narrator</td><td>George</td><td>Scene setting and chapter openings</td></tr>
+                  <tr><td>Alex Carter</td><td>Will</td><td>The player character</td></tr>
+                  <tr><td>Ryan Mitchell</td><td>Callum</td><td>The friend who sold the mission</td></tr>
+                  <tr><td>Dr. Elias Voss</td><td>Adam</td><td>ECHO's original architect</td></tr>
+                  <tr><td>Dr. Adrian Hale</td><td>Brian</td><td>The missing conscience of the system</td></tr>
+                  <tr><td>Representative</td><td>Daniel</td><td>The Directorate's voice</td></tr>
+                  <tr><td>ECHO</td><td>River</td><td>The system itself</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Identical speaker-and-text reuse across chapters was deduplicated, which
+              turned 203 runtime rows into 201 unique clips. The full set runs 13.0 minutes
+              and weighs 12.08 MB — small enough to ship inside the player. Each clip has
+              an id, and a manifest lists the id, speaker and text for all 201 clips.
+            </p>
+            <p>At runtime the voice-over and the text box are tied together:</p>
+            <ul>
+              <li>The dialogue system loads clips lazily from <code>Resources/Audio/Voice/&lt;id&gt;</code> and keeps one voice source on the game manager.</li>
+              <li>The typewriter speed adapts to the clip's length, so text and speech finish together on short and long lines alike.</li>
+              <li>Starting a new line, cancelling dialogue or ending a conversation stops the previous clip cleanly.</li>
+              <li>The music bus ducks while a line is playing, so narration never fights the soundtrack.</li>
+              <li>If a clip is ever missing, the line still works as text — no silent dead end.</li>
+            </ul>
+            <p>
+              A probe on the built Windows player loads all 201 clips through the same
+              manifest the game uses and reports zero missing. An EditMode test keeps the
+              manifest covering every dialogue row, so a line added later without audio
+              fails the test suite instead of failing silently in play.
+            </p>
+
+            <h2 id="city">Meridian City: 20 km² streamed from Blender</h2>
+            <p>
+              The story's Meridian City is not a backdrop. It is a 20.14 km² open city
+              generated in Blender with Python, exported to a compact binary format and
+              streamed at runtime as a free-roam mode.
+            </p>
+            <ul>
+              <li><strong>Size:</strong> a 4,488 m × 4,488 m square — 17 × 17 chunks of 264 m — plus outer terrain, coastline, hills up to roughly 320 m and an ocean reaching to the horizon.</li>
+              <li><strong>Districts:</strong> 15 of them, from the ECHO Core and Echo Plaza ring to the Helix campus, Continuity Directorate, Meridian University, Sector 09, Greyline waterfront, Bay Docks and the ruins.</li>
+              <li><strong>Not flat:</strong> every block sits on a graded pad, neighbouring slopes are capped, and road heights are blended so roads, markings, street furniture, monorail and parked cars all follow the terrain.</li>
+              <li><strong>Data:</strong> 289 city chunks plus outer terrain and outer ocean — 9,023,144 triangles, 437 MB of meshes, 83 material definitions and 62 generated textures. Vertices are quantised to 18 bytes and indices are 32-bit, which keeps the files small enough to stream.</li>
+            </ul>
+            <p>
+              Unity reads that data through its own tiny JSON reader and a streaming world
+              component. Only a ring of chunks around the player is alive at a time — 25
+              chunks within a two-chunk view radius, with colliders only on the nearest
+              ring. The loader spends its budget nearest-first, merges by shared materials
+              and unloads chunks that fall behind. Dusk lighting, soft shadows, linear fog
+              and a lightweight bloom pass give the city its blue-hour look. On integrated
+              graphics the game's Auto setting picks its Medium preset, and the city probe
+              stays around 26–28 fps on an Intel HD 620.
+            </p>
+
+            <h2 id="driving">Driving, fights and touch controls</h2>
+            <p>
+              Version 2.2.0 adds the two things the city was missing: reasons to move
+              through it, and reasons to get out of the car.
+            </p>
+            <p>
+              <strong>Ten drivable vehicles</strong> are parked at the city's spawn points
+              and landmarks — civilian sedans, a Meridian van, a taxi, a maintenance car,
+              a security truck and a cargo hauler. Walk up, press <strong>E</strong>, and
+              you are in. The handling is an arcade kinematic model: throttle, brake and
+              reverse, speed-sensitive steering, a handbrake, a boost on Shift, lateral
+              grip, and collisions with buildings that slide and scrub speed rather than
+              stopping dead. The body follows the ground and leans with slopes; headlights,
+              emissive lamps and an engine loop switch on. While seated, the camera pulls
+              back and auto-aligns behind the car, and the streaming focus shifts to the
+              vehicle with look-ahead so the road loads before you reach it.
+            </p>
+            <p>
+              <strong>Seven robot security squads</strong> patrol district intersections:
+              Echo Plaza, Greyline Waterfront, Meridian University, the Directorate, Sector
+              09, Bay Docks and the Helix campus. Walk or drive within about 13 metres and
+              the encounter starts — an on-screen banner, a red flash, an alarm bed, and
+              the objective swaps to clearing the squad. Each robot's core overloads after
+              two landed EMP pulses: the first exposes it, the second disables the unit.
+              Works on foot and from the driver's seat. Walk more than 75 metres away for a
+              couple of seconds and the squad resets; clear it and the alarm stops, the
+              ambient sound returns and the free-roam objective comes back.
+            </p>
+            <p>
+              The story chapters use the same EMP loop for their set-piece fights, with
+              exits and terminals that stay locked until the room is clear. And the whole
+              thing is playable on a touchscreen: a virtual stick, drag-to-look, and
+              buttons for jump, crouch, sprint, use and EMP. While driving, the interface
+              adapts — sprint becomes boost, use becomes exit, jump and crouch hide, and
+              the HUD shows the vehicle name, speed and gear.
+            </p>
+
+            <h2 id="bug">The Chapter 5 terminal bug</h2>
+            <p>
+              One bug from this release is worth writing down because it is the kind that
+              only appears when a player does something the script never does. In Chapter 5
+              you fight through the Greyline archive, restore power, then use the central
+              terminal to read the last Human Preservation Protocol. A test report said the
+              terminal did nothing after power was restored.
+            </p>
+            <p>
+              The terminal was a standard interactable with a default flag called
+              <code>disableAfterUse</code>. The base class fires the action and disables
+              the interactable immediately — before knowing whether the action actually
+              did anything. The terminal's coroutine begins by checking that the archive
+              power is on, and aborts instantly if it is not. So a player who tried the
+              terminal first (or during the power-up routine) burned the interactable for
+              good, even though the coroutine had aborted. Restore power, the objective
+              updates to “Access the old database”, and the console beside you is dead.
+            </p>
+            <p>Three small changes fixed it for good:</p>
+            <ol>
+              <li>The terminal is now created with <code>disableAfterUse = false</code>. It stays usable until the routine that consumes it says otherwise.</li>
+              <li>Before power, the prompt reads “Access the old database (offline)” and using it shows a banner: <strong>ARCHIVE TERMINAL OFFLINE — RESTORE POWER FIRST</strong>. Restoring power switches the prompt to “Access the old database”.</li>
+              <li>The database routine guards against being busy, and only at the end — once the protocol has actually been read — sets the prompt to “Old database accessed” and marks the terminal unusable itself.</li>
+            </ol>
+            <p>
+              A dedicated regression probe now walks the exact sequence on the built
+              player: ambush squad of three, two EMP pulses, an early terminal attempt,
+              the power console, the terminal dialogue, the archive lift and the hand-off
+              into Chapter 6. It passes with the terminal still usable after the early
+              attempt. The lesson is general: mark something used after the action
+              commits, not before.
+            </p>
+
+            <h2 id="build">From Unity scene to the release builds</h2>
+            <p>
+              Echo Earth runs on Unity 6000.3 with the Built-in render pipeline and the
+              legacy input manager. The project is one scene with a runtime bootstrap that
+              generates the UI, audio, world, prologue and six chapters from C#; the city
+              is streamed from data files rather than stored as scenes. That keeps the
+              build pipeline boring, which is what you want on release day.
+            </p>
+            <p>
+              The visual mix is deliberate and still in motion. The seven cast characters
+              are rigged FBX models with 2,048² baked albedo atlases and six locomotion
+              clips each, and the nine vehicles are textured glTF models. Environments,
+              robots and props are still procedural greybox — readable and fast, but a
+              placeholder for the art overhaul tracked in the project's asset list. Being
+              honest about which parts are final matters more than pretending the whole
+              game is.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Build</th><th>Version</th><th>Details</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Windows 64-bit</td><td>2.2.0</td><td>Clean portable folder, 602.97 MB extracted (501 files); ships as a 217.63 MB ZIP with no installer</td></tr>
+                  <tr><td>Android APK</td><td>2.2.0 (versionCode 220)</td><td>506.95 MB, ARM64, Android 7.1+ (API 25), targetSdk 34, package <code>com.echoearth.game</code></td></tr>
+                  <tr><td>Android AAB</td><td>2.2.0 (versionCode 220)</td><td>208.27 MB Play upload bundle with the same code and assets</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              The Android APK is signed with the Android debug certificate for direct
+              installation and testing; a Play Store release still needs a proper upload
+              keystore and a pass on a real device. The app requests no network or storage
+              permissions and reads its city data through Android's asset manager rather
+              than raw file paths.
+            </p>
+            <p>
+              Release checks ran on the final builds: 21 of 21 EditMode tests green, plus
+              a full set of in-player probes — scripted smoke run through the menu,
+              prologue and all six chapters; animation states; all ten city spawns; a
+              driving run that reached 94 km/h and covered 107.5 metres; the Echo Plaza
+              squad fight; the Chapter 5 regression; and the voice manifest load. All of
+              them exit zero and leave screenshots behind.
+            </p>
+
+            <h2 id="release">Shipping v2.2.0 on GitHub Releases</h2>
+            <p>
+              Like The Shadow of Labyrinth, Echo Earth is delivered directly rather than
+              through an app store. The builds live as assets on a tagged GitHub Release
+              and this site's download button points straight at them, so the portfolio
+              stays small and static. Each release lists versions, requirements and
+              SHA-256 checksums together:
+            </p>
+            <ul>
+              <li><strong>Android:</strong> <code>EchoEarth-v2.2.0-android.apk</code> — 506.95 MB, Android 7.1+ (ARM64).</li>
+              <li><strong>Windows:</strong> <code>EchoEarth-v2.2.0-windows-x64.zip</code> — 217.63 MB, Windows 10 / 11 64-bit, no install; extract the whole folder and run <code>EchoEarth.exe</code>.</li>
+            </ul>
+            <p>
+              Release notes and checksums are on the
+              <a href="https://github.com/MHSURAJ/MHSURAJ.github.io/releases/tag/echo-earth-v2.2.0" target="_blank" rel="noopener">echo-earth-v2.2.0 release page</a>.
+            </p>
+
+            <h2 id="next">What comes next</h2>
+            <ul>
+              <li><strong>The art overhaul.</strong> Replace the greybox world chapter by chapter with the realistic asset list: sentry robots and hover drones, terminal and console sets, sliding doors, modular sci-fi interiors, a wrecked city kit, tunnel and ECHO core pieces, VFX, music and weapon models.</li>
+              <li><strong>Android release signing and a device pass.</strong> Generate an upload keystore, test touch controls and framing on real phones, then prepare the Play Store listing.</li>
+              <li><strong>Cinematic staging.</strong> Turn the script's vehicle chases and gunfight set pieces into dedicated cutscenes on top of the gameplay loop that already exists.</li>
+            </ul>
+            <p>
+              Echo Earth is free to download:
+              <a href="https://github.com/MHSURAJ/MHSURAJ.github.io/releases/tag/echo-earth-v2.2.0" target="_blank" rel="noopener">release notes and downloads</a>.
+              If you want a game or an interactive experience built and shipped like this,
+              <a href="../contact.html">get in touch</a>.
+            </p>
+          </div>
+
+          <div class="article-footer">
+            <ul class="tags" aria-label="Topics">
+              <li>Release</li>
+              <li>Unity</li>
+              <li>Game development</li>
+              <li>Voice-over</li>
+              <li>Procedural city</li>
+            </ul>
+            <a class="text-link" href="../articles.html">All writing <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <nav class="article-nav" aria-label="More articles">
+            <a href="./redline-esports-tournament-platform.html" aria-label="Next article: Building Redline Esports — a tournament platform that runs on trust">
+              <span>Next article</span>
+              <strong>Building Redline Esports: a tournament platform that runs on trust</strong>
+            </a>
+            <a href="./shadow-of-labyrinth-release.html" aria-label="Also read: Shipping The Shadow of Labyrinth without an app store">
+              <span>Also read</span>
+              <strong>Shipping The Shadow of Labyrinth without an app store</strong>
+            </a>
+          </nav>
+
+          <div class="cta-band">
+            <h2>Have a game idea that needs to be <em>built?</em></h2>
+            <p>
+              From gameplay systems and AI to voice-over pipelines, open worlds and
+              release builds — I take indie game projects from prototype to downloadable
+              release.
+            </p>
+            <div class="cta-band__actions">
+              <a class="btn btn--primary" href="../contact.html">
+                <span>Start a project</span>
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn--outline" href="https://github.com/MHSURAJ/MHSURAJ.github.io/releases/tag/echo-earth-v2.2.0" target="_blank" rel="noopener">
+                <span>View the release</span>
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <a class="brand" href="../" aria-label="MHSURAJ. — home">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <span class="brand__name">MHSURAJ<span class="brand__dot">.</span></span>
+          </a>
+          <p>Full-stack developer &amp; UI designer.<br />Building for the web, from India to the world.</p>
+        </div>
+
+        <div class="site-footer__cols">
+          <div class="site-footer__col">
+            <h3>Explore</h3>
+            <a href="../#work">Work</a>
+            <a href="../#services">Services</a>
+            <a href="../articles.html">Writing</a>
+            <a href="../about.html">About</a>
+          </div>
+          <div class="site-footer__col">
+            <h3>Connect</h3>
+            <a href="https://www.fiverr.com/suraj_biswas001" data-fiverr target="_blank" rel="noopener">Fiverr <span aria-hidden="true">↗</span></a>
+            <a href="mailto:surushannu@gmail.com" data-email>Email</a>
+            <a href="../contact.html">Start a project</a>
+          </div>
+          <div class="site-footer__col">
+            <h3>Info</h3>
+            <a href="../privacy.html">Privacy policy</a>
+            <a href="../terms.html">Terms of use</a>
+            <a href="../sitemap.xml">Sitemap</a>
+            <a href="#main">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© <span id="year">2026</span> MHSURAJ. All rights reserved.</p>
+        <p>Built from scratch. No templates.</p>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="consent" id="consent-banner" role="region" aria-label="Cookie consent" hidden>
+    <p class="consent__text">
+      No tracking cookies load until you choose. With your permission, Google and its
+      partners may use cookies to serve and measure ads. Details in the
+      <a href="../privacy.html">privacy policy</a>.
+    </p>
+    <div class="consent__actions">
+      <button class="btn btn--outline btn--compact" type="button" data-consent-choice="denied">Decline</button>
+      <button class="btn btn--primary btn--compact" type="button" data-consent-choice="granted">Accept</button>
+    </div>
+  </aside>
+
+  <noscript>
+    <style>
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+
+  <script src="../page.js" defer></script>
+  <script src="../consent.js" defer></script>
+</body>
+</html>

@@ -4,14 +4,14 @@ A dark, cinematic portfolio plus writing site for **MHSURAJ** — full-stack dev
 Hand-written HTML, CSS, and JavaScript. No frameworks, no build step, no dependencies.
 
 **Live site:** <https://hindcraft.online/>
-**Live projects:** [redline.hindcraft.online](https://redline.hindcraft.online) · [detainme.hindcraft.online](https://detainme.hindcraft.online) · [The Shadow of Labyrinth (Android + Windows)](https://github.com/MHSURAJ/MHSURAJ.github.io/releases/tag/shadow-of-labyrinth-v2.0.0)
+**Live projects:** [redline.hindcraft.online](https://redline.hindcraft.online) · [detainme.hindcraft.online](https://detainme.hindcraft.online) · [The Shadow of Labyrinth (Android + Windows)](https://github.com/MHSURAJ/MHSURAJ.github.io/releases/tag/shadow-of-labyrinth-v2.0.0) · [Echo Earth (Android + Windows)](https://github.com/MHSURAJ/MHSURAJ.github.io/releases/tag/echo-earth-v2.2.0)
 
 **Current setup**
 
 - Fiverr: <https://www.fiverr.com/suraj_biswas001>
 - Email: <surushannu@gmail.com>
 - Live site: <https://hindcraft.online/> (GitHub Pages custom domain `hindcraft.online`, repo `MHSURAJ/MHSURAJ.github.io`, HTTPS enforced)
-- AdSense publisher: `ca-pub-4019525355096782` (`google-adsense-account` meta + Auto ads code in every page head, `ads.txt` at the root)
+- AdSense publisher: `ca-pub-6735103491727314` (`google-adsense-account` meta + Auto ads code in every page head, `ads.txt` at the root)
 - Deployed metadata: `CNAME`, `ads.txt`, `robots.txt`, `sitemap.xml`, `.nojekyll`
 
 ---
@@ -21,7 +21,8 @@ Hand-written HTML, CSS, and JavaScript. No frameworks, no build step, no depende
 | URL | File | What it is |
 | --- | --- | --- |
 | `/` | `index.html` | One-page portfolio: hero, work, services, process, about, writing strip, contact |
-| `/articles.html` | `articles.html` | Writing index with all six articles |
+| `/articles.html` | `articles.html` | Writing index with all seven articles |
+| `/articles/echo-earth-release.html` | `articles/…` | Release — Echo Earth v2.2.0 (25 Dec 2026) |
 | `/articles/redline-esports-tournament-platform.html` | `articles/…` | Case study — Redline Esports tournament platform (12 Nov 2026) |
 | `/articles/detain-me-threejs-browser-game.html` | `articles/…` | Case study — Detain Me Three.js browser port (24 Oct 2026) |
 | `/articles/shadow-of-labyrinth-release.html` | `articles/…` | Release — The Shadow of Labyrinth v2.0.0 (30 Sep 2026) |
@@ -40,10 +41,10 @@ Hand-written HTML, CSS, and JavaScript. No frameworks, no build step, no depende
 
 - Custom WebGL "liquid ember" hero shader (pixel budget, 30 fps cap, software-renderer fallback)
 - Custom cursor, magnetic buttons, 3D tilt project cards (fine pointers only, disabled under reduced motion)
-- Screenshot gallery with a keyboard-accessible lightbox (`<dialog>`)
-- "Download Now" dropdown that serves the Android APK and Windows ZIP builds
+- Screenshot galleries with a shared keyboard-accessible lightbox (`<dialog>`) for The Shadow of Labyrinth and Echo Earth
+- "Download Now" dropdowns that serve the Android APK and Windows ZIP builds for both games
 - Scroll reveals, marquees, scroll progress bar
-- Writing section: six long-form articles with sticky table of contents, breadcrumbs and prev/next links
+- Writing section: seven long-form articles with sticky table of contents, breadcrumbs and prev/next links
 - Cookie consent banner that blocks ad/measurement scripts until the visitor accepts
 - Fully responsive layout with a mobile menu
 - Accessible markup: skip link, focus states, reduced-motion support, no-JS reveal fallback
@@ -59,6 +60,7 @@ mhsuraj-portfolio/
 ├── terms.html
 ├── 404.html
 ├── articles/
+│   ├── echo-earth-release.html
 │   ├── redline-esports-tournament-platform.html
 │   ├── detain-me-threejs-browser-game.html
 │   ├── shadow-of-labyrinth-release.html
@@ -89,7 +91,14 @@ mhsuraj-portfolio/
     ├── shadow-hunter.jpg
     ├── shadow-scare.jpg
     ├── shadow-escaped.jpg
-    └── shadow-icon.png
+    ├── shadow-icon.png
+    ├── echo-menu.jpg
+    ├── echo-city.jpg
+    ├── echo-drive.jpg
+    ├── echo-fight.jpg
+    ├── echo-helix.jpg
+    ├── echo-core.jpg
+    └── echo-icon.png
 ```
 
 ---
@@ -139,6 +148,7 @@ certificate, and enable **Enforce HTTPS**.
 - About portrait: replace `assets/portrait.jpg` (keep roughly a 4:4.75 portrait crop)
 - "More in the lab" cards: `index.html` → `.lab`
 - The Shadow of Labyrinth gallery + download links: `index.html` → `#work` → `article.project--shadow`
+- Echo Earth gallery + download links: `index.html` → `#work` → `article.project--echo`
 
 ### 4. The Shadow of Labyrinth downloads
 
@@ -162,6 +172,23 @@ To ship a new version:
 
 The lightbox has no external dependencies; previous/next arrows and `Esc` work while it is open.
 
+### 5. Echo Earth downloads
+
+Echo Earth v2.2.0 uses the same direct-release setup on its own tag:
+
+- Release: <https://github.com/MHSURAJ/MHSURAJ.github.io/releases/tag/echo-earth-v2.2.0>
+- Android APK: `releases/download/echo-earth-v2.2.0/EchoEarth-v2.2.0-android.apk`
+  (506.95 MB, Android 7.1+ / ARM64)
+- Windows ZIP: `releases/download/echo-earth-v2.2.0/EchoEarth-v2.2.0-windows-x64.zip`
+  (217.63 MB ZIP, Windows 10/11 64-bit, no install; extracts to 602.97 MB / 501 files)
+
+The Windows build is the fixed v2.2.0 folder from `echo-earth/game/Builds/Windows`
+(Chapter 5 archive terminal fix included). The Android builds are rebuilt from the same
+fixed source. Both downloads are attached to the release; nothing large is committed to
+this repository. To ship a new version, follow the same three steps as above with the
+`echo-earth-v2.x.y` tag and the `Echo Earth` card (`article.project--echo`). The shared
+gallery script (`script.js`, `[data-gallery]` + `#lightbox`) handles any number of cards.
+
 ---
 
 ## AdSense and privacy compliance
@@ -170,7 +197,7 @@ The site was expanded and cleaned up to meet Google AdSense policies
 ("Google-served ads on screens without publisher content" and "Low-value content").
 Keep these invariants when editing:
 
-- **Content first.** Every page carries real editorial content — six original articles
+- **Content first.** Every page carries real editorial content — seven original articles
   (700–1,400 words each), about, contact, privacy and terms. Do not add thin pages that
   only exist to hold ad units.
 - **No ads on thin screens.** Never place ad code on `404.html`, the cookie banner,
@@ -182,16 +209,16 @@ Keep these invariants when editing:
   a placeholder that `consent.js` activates only after "Accept":
   ```html
   <script async type="text/plain" data-consent="ads"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4019525355096782"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6735103491727314"
           crossorigin="anonymous"></script>
   ```
   `consent.js` stores the choice in `localStorage` (`hindcraft-consent-v1`) and swaps
   every matching placeholder for a live script only after "Accept". Before consent,
   no request is made to `googlesyndication.com`.
 - **Publisher meta tag.** Every page keeps
-  `<meta name="google-adsense-account" content="ca-pub-4019525355096782" />`.
+  `<meta name="google-adsense-account" content="ca-pub-6735103491727314" />`.
 - **`ads.txt`** at the site root contains
-  `google.com, pub-4019525355096782, DIRECT, f08c47fec0942fa0`.
+  `google.com, pub-6735103491727314, DIRECT, f08c47fec0942fa0`.
 - **Privacy policy** (`privacy.html`) names cookies, Google and its partners, consent,
   and the opt-out links (`adssettings.google.com`, `aboutads.info/choices`). Update it
   if you add analytics, a contact form or another ad partner.
@@ -202,7 +229,7 @@ Keep these invariants when editing:
 **After deploying, in AdSense:**
 
 1. Add/verify `hindcraft.online` under **Sites** (the meta tag is already in every page head).
-2. In **Auto ads → Get code**, the code shown should be `client=ca-pub-4019525355096782` — it is already installed on every page, and the "code has been added" check should pass.
+2. In **Auto ads → Get code**, the code shown should be `client=ca-pub-6735103491727314` — it is already installed on every page, and the "code has been added" check should pass.
 3. Under **Privacy & messaging**, enable a Google-certified CMP (GDPR message) for EEA/UK traffic.
 4. Check **Sites → ads.txt** shows "Authorized".
 5. Only then click **Request review**. Ads will not show until the site is approved.

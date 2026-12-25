@@ -1466,10 +1466,54 @@ html.has-cursor button {
   transform: translate(3px, -3px);
 }
 
-/* ---------- Shadow of Labyrinth: screenshot gallery ---------- */
+/* ---------- Project screenshot gallery (Shadow of Labyrinth, Echo Earth) ---------- */
 
 .project__glow--ember {
   background: #ff3d1f;
+}
+
+/* ---------- Echo Earth: cyan accent theme ---------- */
+
+.project--echo {
+  --accent: #35c8ff;
+  --accent-soft: #8fe3ff;
+  --accent-deep: #0b6f9e;
+}
+
+.project__glow--cyan {
+  background: #1ea7ff;
+}
+
+.project--echo .btn--primary {
+  box-shadow: 0 12px 34px rgba(53, 200, 255, 0.18);
+}
+
+.project--echo .btn--primary:hover {
+  background: #66d8ff;
+  box-shadow: 0 16px 46px rgba(53, 200, 255, 0.3);
+}
+
+.project--echo .download__option:hover,
+.project--echo .download__option:focus-visible {
+  background: rgba(53, 200, 255, 0.08);
+}
+
+.project--echo .gallery__thumb.is-active {
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 8px 24px rgba(53, 200, 255, 0.22);
+}
+
+.project--echo .project__app {
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.7),
+    0 0 36px rgba(53, 200, 255, 0.16);
+}
+
+.project--echo:hover .project__app {
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.78),
+    0 0 46px rgba(53, 200, 255, 0.26);
 }
 
 .gallery {
